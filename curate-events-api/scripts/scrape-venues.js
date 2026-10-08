@@ -2226,7 +2226,7 @@ async function extractEventsWithOpenRouter(apiKey, venueName, venueCategory, cal
 async function extractEventsWithAnthropic(anthropic, venueName, venueCategory, calendarMarkdown) {
   const prompt = buildEventExtractionPrompt(venueName, venueCategory, calendarMarkdown);
   const response = await anthropic.messages.create({
-    model: 'claude-haiku-4-5-20251001',
+    model: 'claude-haiku-5-5',
     // Large calendars can yield 100+ events; 4096 truncated mid-array.
     max_tokens: 16000,
     messages: [{
@@ -2238,7 +2238,7 @@ async function extractEventsWithAnthropic(anthropic, venueName, venueCategory, c
   if (response.stop_reason === 'max_tokens') {
     throw new Error(`Claude Haiku response truncated at max_tokens for ${venueName} — calendar too large, JSON would be incomplete`);
   }
-  return parseExtractedEvents(response.content[0]?.text || '', venueName, 'Claude Haiku');
+  return parseExtractedEvents(response.content.find(b => b.type === 'text')?.text || '', venueName, 'Claude Haiku');
 }
 
 /**

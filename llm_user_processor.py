@@ -174,7 +174,7 @@ Be specific and actionable for event curation.
             self.log("🤖 Analyzing conversations with Claude Sonnet 5...")
             
             response = self.anthropic_client.messages.create(
-                model="claude-sonnet-5",
+                model="claude-sonnet-5-5",
                 # 2026-09-16: `temperature` is REJECTED with a 400 on Sonnet 5
                 # ("temperature is deprecated for this model") — verified live.
                 # Adaptive thinking is always on and its tokens come out of

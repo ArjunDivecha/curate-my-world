@@ -481,13 +481,13 @@ Be specific and actionable in your analysis.
         elif self.anthropic_client:
             self.log_action("Analyzing conversations with Anthropic...")
             response = self.anthropic_client.messages.create(
-                model="claude-3-sonnet-20240229",
+                model="claude-sonnet-5-5",
                 max_tokens=2000,
                 messages=[
                     {"role": "user", "content": analysis_prompt}
                 ]
             )
-            analysis_text = response.content[0].text
+            analysis_text = next((b.text for b in response.content if b.type == "text"), "")
         else:
             self.log_action("No LLM clients available - using basic analysis")
             return self._basic_conversation_analysis(conversations)

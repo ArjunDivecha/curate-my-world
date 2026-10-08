@@ -58,7 +58,7 @@ NOTES:
     - Respects Nominatim rate limits (1 request/second) during geocoding.
     - Deduplicates venues by name+city to avoid redundant entries across
       overlapping categories and regions.
-    - The Claude model is hardcoded to claude-sonnet-5 in
+    - The Claude model is hardcoded to claude-sonnet-5-5 in
       VenueDiscoveryAgent.__init__; update to use a different model version.
 =============================================================================
 """
@@ -179,7 +179,7 @@ class VenueDiscoveryAgent:
 
     def __init__(self):
         self.client = anthropic.Anthropic()
-        self.model = "claude-sonnet-5"
+        self.model = "claude-sonnet-5-5"
         self.all_venues = []
         self.seen_venues = set()  # For deduplication
 
@@ -238,7 +238,7 @@ Return ONLY a JSON array of venues, no other text."""
                 messages=[{"role": "user", "content": prompt}]
             )
 
-            content = response.content[0].text
+            content = next((b.text for b in response.content if b.type == "text"), "")
 
             # Extract JSON from response
             if "```json" in content:
@@ -306,11 +306,11 @@ If you can't determine the calendar URL, use the website URL."""
         try:
             response = self.client.messages.create(
                 model=self.model,
-                max_tokens=500,
+                max_tokens=2048,
                 messages=[{"role": "user", "content": prompt}]
             )
 
-            content = response.content[0].text
+            content = next((b.text for b in response.content if b.type == "text"), "")
             if "```json" in content:
                 content = content.split("```json")[1].split("```")[0]
             elif "```" in content:

@@ -81,9 +81,9 @@ const MARKDOWN_LENGTH_OVERRIDES = {
 const MODEL_SPECS = {
   haiku: {
     provider: 'anthropic',
-    model: 'claude-haiku-4-5-20251001',
-    inputPerMillion: 1.0,
-    outputPerMillion: 5.0,
+    model: 'claude-haiku-5-5',
+    inputPerMillion: 0.1,
+    outputPerMillion: 0.5,
   },
   gpt4oMini: {
     provider: 'openrouter',
@@ -347,7 +347,7 @@ async function runAnthropicModel(client, model, prompt) {
     messages: [{ role: 'user', content: prompt }],
   });
 
-  const text = response.content?.[0]?.text || '[]';
+  const text = response.content?.find(b => b.type === 'text')?.text || '[]';
   return {
     rawText: text,
     inputTokens: response.usage?.input_tokens ?? countApproxTokens(prompt),
