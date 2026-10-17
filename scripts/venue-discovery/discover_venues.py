@@ -17,9 +17,9 @@ DESCRIPTION:
     both console and a dedicated log file.
 
 INPUT FILES:
-    /Users/arjundivecha/Dropbox/AAA Backup/.env.txt
-        Fallback credentials file read to obtain ANTHROPIC_API_KEY when the
-        environment variable is not already set.
+    /Users/arjundivecha/Dropbox/AAA Backup/A Working/Curate-My-World Squirtle/.env
+        Project .env holding OPENROUTER_API_KEY (read via orkit.api_key);
+        Claude calls go through OpenRouter's Anthropic-compatible endpoint.
     /Users/arjundivecha/Dropbox/AAA Backup/A Working/Curate-My-World Squirtle/data/whitelist.xlsx
         Optional existing whitelist of venues loaded via pd.read_excel and
         merged with newly discovered venues to preserve previously validated
@@ -53,13 +53,13 @@ USAGE:
     conda run -p /path/to/venv python scripts/venue-discovery/discover_venues.py
 
 NOTES:
-    - Requires an ANTHROPIC_API_KEY, sourced from the environment or
-      /Users/arjundivecha/Dropbox/AAA Backup/.env.txt.
+    - Requires OPENROUTER_API_KEY in /Users/arjundivecha/Dropbox/AAA Backup/A Working/Curate-My-World Squirtle/.env (project key,
+      read by orkit.api_key; the shell environment is deliberately ignored).
     - Respects Nominatim rate limits (1 request/second) during geocoding.
     - Deduplicates venues by name+city to avoid redundant entries across
       overlapping categories and regions.
-    - The Claude model is hardcoded to claude-sonnet-5-5 in
-      VenueDiscoveryAgent.__init__; update to use a different model version.
+    - The Claude model is resolved at run time via orkit.model("anthropic/sonnet")
+      in VenueDiscoveryAgent.__init__ (newest Sonnet; no hardcoded version).
 =============================================================================
 """
 
@@ -72,20 +72,11 @@ import hashlib
 from datetime import datetime
 from pathlib import Path
 
-# Load credentials before importing anthropic. Claude Code itself uses OAuth;
-# this standalone API script uses an explicit environment variable or the
-# project's legacy credentials file.
-if not os.environ.get('ANTHROPIC_API_KEY'):
-    env_file = Path('/Users/arjundivecha/Dropbox/AAA Backup/.env.txt')
-    if env_file.exists():
-        for line in env_file.read_text().splitlines():
-            if line.startswith('ANTHROPIC_API_KEY='):
-                os.environ['ANTHROPIC_API_KEY'] = line.split('=', 1)[1].strip()
-                print("✅ Loaded ANTHROPIC_API_KEY from .env.txt")
-                break
-
-# Now import anthropic after credentials are set
+# Claude is reached through OpenRouter (Anthropic-compatible endpoint) with this
+# project's own OPENROUTER_API_KEY; orkit.api_key reads it from the project .env.
 import anthropic
+sys.path.insert(0, "/Users/arjundivecha/Dropbox/AAA Backup/A Working/Open Router")
+from orkit import ANTHROPIC_BASE_URL, api_key as or_api_key, model as or_model
 import requests
 import pandas as pd
 
@@ -178,8 +169,9 @@ class VenueDiscoveryAgent:
     """Uses Claude to discover and enrich venue data."""
 
     def __init__(self):
-        self.client = anthropic.Anthropic()
-        self.model = "claude-sonnet-5-5"
+        self.client = anthropic.Anthropic(
+            base_url=ANTHROPIC_BASE_URL, api_key=or_api_key(__file__))
+        self.model = or_model("anthropic/sonnet")
         self.all_venues = []
         self.seen_venues = set()  # For deduplication
 

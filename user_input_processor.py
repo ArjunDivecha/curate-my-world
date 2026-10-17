@@ -3,6 +3,7 @@
 INPUT FILES:
 - Optional: User chat history file (JSON, TXT, or structured format)
 - Terminal input from user for preferences and location
+- .env: OPENROUTER_API_KEY (project key); Claude calls go via OpenRouter
 
 OUTPUT FILES:
 - curation_prompt.json: Structured prompt for AI curation system
@@ -38,6 +39,8 @@ import argparse
 from pathlib import Path
 from dotenv import load_dotenv
 from anthropic import Anthropic
+sys.path.insert(0, "/Users/arjundivecha/Dropbox/AAA Backup/A Working/Open Router")
+from orkit import ANTHROPIC_BASE_URL, api_key as or_api_key, model as or_model
 
 class UserInputProcessor:
     """
@@ -66,12 +69,11 @@ class UserInputProcessor:
     def _init_llm_client(self):
         """Initialize Anthropic client with API key from environment"""
         try:
-            api_key = os.getenv('ANTHROPIC_API_KEY')
-            if api_key and api_key != 'your_anthropic_api_key_here':
-                self.anthropic_client = Anthropic(api_key=api_key)
-                self.log_action("✅ Anthropic Claude client initialized")
-            else:
-                self.log_action("⚠️ No valid Anthropic API key found")
+            # Routed through OpenRouter's Anthropic-compatible endpoint with this
+            # project's own OPENROUTER_API_KEY (read from the project .env).
+            self.anthropic_client = Anthropic(
+                base_url=ANTHROPIC_BASE_URL, api_key=or_api_key(__file__))
+            self.log_action("✅ Anthropic Claude client initialized (via OpenRouter)")
         except Exception as e:
             self.log_action(f"❌ Anthropic client initialization failed: {e}")
     
@@ -481,7 +483,7 @@ Be specific and actionable in your analysis.
         elif self.anthropic_client:
             self.log_action("Analyzing conversations with Anthropic...")
             response = self.anthropic_client.messages.create(
-                model="claude-sonnet-5-5",
+                model=or_model("anthropic/sonnet"),
                 max_tokens=2000,
                 messages=[
                     {"role": "user", "content": analysis_prompt}

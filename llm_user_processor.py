@@ -2,7 +2,7 @@
 """
 INPUT FILES:
 - conversations_llm_format.txt: User conversation history in structured format
-- .env: API keys for LLM analysis
+- .env: OPENROUTER_API_KEY (project key) for LLM analysis via OpenRouter
 
 OUTPUT FILES:
 - curation_prompt_[timestamp].json: Enhanced prompt with LLM insights
@@ -12,7 +12,7 @@ OUTPUT FILES:
 CURATE MY WORLD - LLM-ENHANCED USER PROCESSOR
 ============================================
 
-This program reads conversation history, uses Claude Sonnet 4 to analyze it,
+This program reads conversation history, uses Claude Sonnet (via OpenRouter) to analyze it,
 and generates personalized event curation prompts.
 
 Author: Arjun Divecha
@@ -28,7 +28,10 @@ from datetime import datetime
 from typing import Dict, List, Optional, Any
 from pathlib import Path
 from dotenv import load_dotenv
+import sys
 from anthropic import Anthropic
+sys.path.insert(0, "/Users/arjundivecha/Dropbox/AAA Backup/A Working/Open Router")
+from orkit import ANTHROPIC_BASE_URL, api_key as or_api_key, model as or_model
 
 class LLMUserProcessor:
     """Enhanced user processor with Claude Sonnet 4 conversation analysis"""
@@ -48,12 +51,11 @@ class LLMUserProcessor:
     def _init_claude(self):
         """Initialize Claude Sonnet 4 client"""
         try:
-            api_key = os.getenv('ANTHROPIC_API_KEY')
-            if api_key and api_key != 'your_anthropic_api_key_here':
-                self.anthropic_client = Anthropic(api_key=api_key)
-                self.log("✅ Claude Sonnet 4 client initialized")
-            else:
-                self.log("⚠️ No valid Anthropic API key found in .env file")
+            # Routed through OpenRouter's Anthropic-compatible endpoint with this
+            # project's own OPENROUTER_API_KEY (read from the project .env).
+            self.anthropic_client = Anthropic(
+                base_url=ANTHROPIC_BASE_URL, api_key=or_api_key(__file__))
+            self.log("✅ Claude (Sonnet, via OpenRouter) client initialized")
         except Exception as e:
             self.log(f"❌ Claude initialization failed: {e}")
     
@@ -174,7 +176,7 @@ Be specific and actionable for event curation.
             self.log("🤖 Analyzing conversations with Claude Sonnet 5...")
             
             response = self.anthropic_client.messages.create(
-                model="claude-sonnet-5-5",
+                model=or_model("anthropic/sonnet"),
                 # 2026-09-16: `temperature` is REJECTED with a 400 on Sonnet 5
                 # ("temperature is deprecated for this model") — verified live.
                 # Adaptive thinking is always on and its tokens come out of
