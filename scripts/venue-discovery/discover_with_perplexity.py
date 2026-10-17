@@ -3,7 +3,8 @@
 SCRIPT NAME: discover_with_perplexity.py
 =============================================================================
 
-Uses Perplexity API (via backend .env) to discover Bay Area venues.
+Uses Perplexity sonar-pro (via OpenRouter, per-project key from the project root .env)
+to discover Bay Area venues.
 
 =============================================================================
 """
@@ -17,24 +18,15 @@ import hashlib
 import requests
 from datetime import datetime
 from pathlib import Path
+
+# OpenRouter: per-project key from the nearest .env above this file (never os.environ)
+sys.path.insert(0, "/Users/arjundivecha/Dropbox/AAA Backup/A Working/Open Router")
+from orkit import BASE_URL, api_key, model
+
 # Setup paths
 PROJECT_ROOT = Path(__file__).parent.parent.parent
-BACKEND_ENV = PROJECT_ROOT / "curate-events-api" / ".env"
 DATA_DIR = PROJECT_ROOT / "data"
 LOGS_DIR = PROJECT_ROOT / "logs"
-
-# Load backend .env manually (avoid dotenv dependency)
-def load_env_file(filepath):
-    """Load .env file without external dependencies."""
-    if filepath.exists():
-        with open(filepath) as f:
-            for line in f:
-                line = line.strip()
-                if line and not line.startswith('#') and '=' in line:
-                    key, value = line.split('=', 1)
-                    os.environ[key.strip()] = value.strip().strip('"').strip("'")
-
-load_env_file(BACKEND_ENV)
 
 # Setup logging
 logging.basicConfig(
@@ -47,12 +39,8 @@ logging.basicConfig(
 )
 logger = logging.getLogger(__name__)
 
-PERPLEXITY_API_KEY = os.environ.get('PERPLEXITY_API_KEY')
-if not PERPLEXITY_API_KEY:
-    logger.error("PERPLEXITY_API_KEY not found in backend .env")
-    sys.exit(1)
-
-logger.info(f"Loaded Perplexity API key: {PERPLEXITY_API_KEY[:10]}...")
+OPENROUTER_API_KEY = api_key(__file__)  # raises if the project .env has no key
+PERPLEXITY_MODEL = model("perplexity/sonar-pro")
 
 # Categories to discover
 CATEGORIES = [
@@ -69,14 +57,14 @@ CATEGORIES = [
 def query_perplexity(prompt):
     """Query Perplexity API."""
 
-    url = "https://api.perplexity.ai/chat/completions"
+    url = f"{BASE_URL}/chat/completions"
     headers = {
-        "Authorization": f"Bearer {PERPLEXITY_API_KEY}",
+        "Authorization": f"Bearer {OPENROUTER_API_KEY}",
         "Content-Type": "application/json"
     }
 
     payload = {
-        "model": "sonar-pro",
+        "model": PERPLEXITY_MODEL,
         "messages": [
             {
                 "role": "user",
@@ -90,13 +78,13 @@ def query_perplexity(prompt):
     try:
         response = requests.post(url, headers=headers, json=payload, timeout=60)
         if not response.ok:
-            logger.error(f"Perplexity API error {response.status_code}: {response.text[:500]}")
+            logger.error(f"Perplexity (OpenRouter) API error {response.status_code}: {response.text[:500]}")
             return None
         data = response.json()
         content = data['choices'][0]['message']['content']
         return content
     except Exception as e:
-        logger.error(f"Perplexity API error: {e}")
+        logger.error(f"Perplexity (OpenRouter) API error: {e}")
         return None
 
 def parse_json_response(content):
