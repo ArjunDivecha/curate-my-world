@@ -108,11 +108,12 @@ function getAnthropicKey() {
 }
 
 function getOpenRouterKey() {
-  if (process.env.OPENROUTER_API_KEY) return process.env.OPENROUTER_API_KEY;
+  // This project's own OpenRouter key from the repo-root .env (orkit, 2026-10-17). Never the
+  // shared .env.txt key or an inherited shell variable, so spend stays tracked per project.
   try {
-    const envPath = '/Users/arjundivecha/Dropbox/AAA Backup/.env.txt';
+    const envPath = path.resolve(__dirname, '../../.env');
     const envContent = fs.readFileSync(envPath, 'utf-8');
-    const match = envContent.match(/OPENROUTER_API_KEY=(.+)/);
+    const match = envContent.match(/^\s*OPENROUTER_API_KEY\s*=\s*["']?([^"'\s#]+)/m);
     if (match) return match[1].trim();
   } catch {}
   return null;
