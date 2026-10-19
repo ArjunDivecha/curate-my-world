@@ -107,6 +107,19 @@ function getAnthropicKey() {
   return null;
 }
 
+// Resolve an OpenRouter ~latest alias to its current concrete model (cached 6 h). Claude
+// aliases must not be sent bare: OpenRouter can serve an older Claude for some requests.
+const _aliasCache = new Map();
+async function latestModel(alias) {
+  const hit = _aliasCache.get(alias);
+  if (hit && Date.now() - hit.t < 6 * 3600_000) return hit.slug;
+  const r = await fetch(`https://openrouter.ai/api/v1/model/${alias}`);
+  const slug = r.ok ? (await r.json())?.data?.alias_target?.slug : undefined;
+  if (!slug) { if (hit) return hit.slug; throw new Error(`cannot resolve ${alias}`); }
+  _aliasCache.set(alias, { slug, t: Date.now() });
+  return slug;
+}
+
 function getOpenRouterKey() {
   // This project's own OpenRouter key from the repo-root .env (orkit, 2026-10-17). Never the
   // shared .env.txt key or an inherited shell variable, so spend stays tracked per project.
@@ -2193,7 +2206,7 @@ async function extractEventsWithOpenRouter(apiKey, venueName, venueCategory, cal
         // bakeoff it matched Claude Haiku 4.5 on extraction quality (slightly
         // better field coverage) at ~1/12th the cost. See
         // data/reports/model-bakeoff-latest.md. Claude Haiku is the error fallback.
-        model: 'deepseek/deepseek-v4-flash',
+        model: '~deepseek/deepseek-flash-latest',
         temperature: 0,
         // Large calendars (120k chars markdown) can produce 100+ events;
         // 4096 tokens truncated mid-array and broke JSON parsing. DeepSeek is
@@ -2227,7 +2240,7 @@ async function extractEventsWithOpenRouter(apiKey, venueName, venueCategory, cal
 async function extractEventsWithAnthropic(anthropic, venueName, venueCategory, calendarMarkdown) {
   const prompt = buildEventExtractionPrompt(venueName, venueCategory, calendarMarkdown);
   const response = await anthropic.messages.create({
-    model: 'claude-haiku-5-5',
+    model: await latestModel('~anthropic/claude-haiku-latest'),
     // Large calendars can yield 100+ events; 4096 truncated mid-array.
     max_tokens: 16000,
     messages: [{
@@ -2392,9 +2405,8 @@ async function main() {
   try {
     // Validate extractor credentials
     const openRouterApiKey = getOpenRouterKey();
-    const anthropicApiKey = getAnthropicKey();
-    if (!openRouterApiKey && !anthropicApiKey) {
-      console.error('ERROR: OPENROUTER_API_KEY or ANTHROPIC_API_KEY not found. Set one in .env or environment.');
+    if (!openRouterApiKey) {
+      console.error('ERROR: OPENROUTER_API_KEY not found in the repo-root .env.');
       if (scrapeRunId) {
         await completeVenueScrapeRun(scrapeRunId, { status: 'error', error: 'extractor API key missing' });
         scrapeRunCompleted = true;
@@ -2402,7 +2414,8 @@ async function main() {
       throw new Error('extractor API key missing');
     }
 
-    const anthropic = anthropicApiKey ? new Anthropic({ apiKey: anthropicApiKey }) : null;
+    // Claude fallback also goes through OpenRouter on this project's key (no direct Anthropic billing).
+    const anthropic = openRouterApiKey ? new Anthropic({ apiKey: openRouterApiKey, baseURL: 'https://openrouter.ai/api' }) : null;
     const extractorLabel = openRouterApiKey
       ? (anthropic ? 'DeepSeek V4 Flash (primary) + Claude Haiku (fallback)' : 'DeepSeek V4 Flash via OpenRouter (no fallback key)')
       : 'Claude Haiku (OpenRouter key missing)';
