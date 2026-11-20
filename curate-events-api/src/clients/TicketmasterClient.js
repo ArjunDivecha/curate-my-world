@@ -276,6 +276,10 @@ export class TicketmasterClient {
         title: ticketmasterEvent.name,
         description: ticketmasterEvent.info || ticketmasterEvent.pleaseNote || ticketmasterEvent.name,
         category: this.getCategoryFromClassification(ticketmasterEvent.classifications?.[0]) || category,
+        eventPlace: venue?.city?.name && venue?.state?.stateCode && venue?.country?.countryCode &&
+          !/virtual|online|livestream/i.test(venueName) && venueAddress ? {
+            city: venue.city.name, state: venue.state.stateCode, country: venue.country.countryCode, venue: venueName, address: location
+          } : null,
         venue: venueName,
         location: location,
         startDate: eventDate.toISOString(),

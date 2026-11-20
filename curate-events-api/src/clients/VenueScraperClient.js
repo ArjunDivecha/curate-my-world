@@ -24,6 +24,7 @@ import path from 'path';
 import { spawn } from 'child_process';
 import { fileURLToPath } from 'url';
 import { createLogger } from '../utils/logger.js';
+import { localTechEvent } from '../utils/techLocation.js';
 import { normalizeCategory } from '../utils/categoryMapping.js';
 import { getEventsTimeZone, getStartOfZonedDay } from '../utils/timeZoneDate.js';
 import {
@@ -196,6 +197,12 @@ export class VenueScraperClient {
         if (event.startDate) {
           const eventDate = parseDateLocalAware(event.startDate);
           if (eventDate && eventDate < now) continue;
+        }
+
+        if ((eventCat || normalizeCategory(venueData.category || '')) === 'tech') {
+          const verified = localTechEvent(event);
+          if (verified) events.push(verified);
+          continue;
         }
 
         // Filter out events that are clearly not in the Bay Area based on title
