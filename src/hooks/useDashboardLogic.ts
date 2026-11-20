@@ -6,7 +6,7 @@ import { type ProviderStatSummary, type FetchEventsTriggerOptions } from "@/comp
 import { buildEventSearchMatcher } from "@/lib/eventSearch";
 
 // Constants from original Dashboard
-const LOCAL_EVENTS_CACHE_KEY = 'cmw_events_cache_v5';
+const LOCAL_EVENTS_CACHE_KEY = 'cmw_events_cache_v6';
 const CACHE_TTL_MS = 6 * 60 * 60 * 1000; // 6 hours
 
 export interface Preferences {
@@ -389,7 +389,7 @@ export const useDashboardLogic = () => {
           topic: e.topic,
           attendanceMode: e.attendanceMode,
           audience: e.audience,
-          price: e.priceRange ? { type: e.priceRange.min === 0 && e.priceRange.max === 0 ? 'free' : 'paid', amount: e.priceRange.min === 0 && e.priceRange.max === 0 ? undefined : `$${e.priceRange.min} - $${e.priceRange.max}` } : { type: e.topic === 'psychology-child-development' ? 'unknown' : 'free' },
+          price: e.priceRange ? { type: e.priceRange.min === 0 && e.priceRange.max === 0 ? 'free' : 'paid', amount: e.priceRange.min === 0 && e.priceRange.max === 0 ? undefined : `$${e.priceRange.min} - $${e.priceRange.max}` } : { type: e.topic === 'psychology-child-development' || canonical === 'technology' ? 'unknown' : 'free' },
           ticketUrl: e.ticketUrl || e.externalUrl,
           eventUrl: e.eventUrl || e.externalUrl,
           aiReasoning: e.aiReasoning || 'Curated sources.',

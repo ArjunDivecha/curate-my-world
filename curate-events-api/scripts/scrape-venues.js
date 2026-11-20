@@ -35,6 +35,7 @@
  */
 
 import fs from 'fs';
+import { icsTechPlace } from '../src/utils/techLocation.js';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import Anthropic from '@anthropic-ai/sdk';
@@ -879,6 +880,11 @@ function parseLumaEventItem(eventItem, venue, startOfToday) {
       categories: '',
       fallbackCategory: venue.category || 'all'
     }),
+    eventPlace: ['offline','hybrid'].includes(eventObj.location_type) && eventObj.geo_address_info ? {
+      city: eventObj.geo_address_info.city, state: eventObj.geo_address_info.region_short || eventObj.geo_address_info.region,
+      country: eventObj.geo_address_info.country_code || eventObj.geo_address_info.country,
+      venue: eventObj.geo_address_info.address, address: eventObj.geo_address_info.full_address
+    } : null,
     price: normalizeLumaPrice(eventItem),
     eventUrl,
     city
@@ -1590,6 +1596,7 @@ function parseIcsEvents(icsText, { fallbackCategory = 'all', fallbackCity = null
       }),
       price: null,
       eventUrl: canonicalizeIcsEventUrl(event.eventUrl),
+      eventPlace: icsTechPlace(event.location),
       city: extractCityFromLocation(event.location, fallbackCity)
     };
 
@@ -1748,6 +1755,11 @@ async function fetchTribeEvents(venue) {
           categories: categoryNames,
           fallbackCategory: venue.category || 'all'
         }),
+        eventPlace: item.venue?.city ? {
+          city: item.venue.city, state: item.venue.stateprovince || item.venue.state,
+          country: item.venue.country, venue: item.venue.venue,
+          address: [item.venue.address, item.venue.city, item.venue.stateprovince || item.venue.state].filter(Boolean).join(', ')
+        } : null,
         price: item?.cost ? decodeHtmlEntities(String(item.cost).trim()) : null,
         eventUrl: eventUrl || null,
         city: venue.city || null
@@ -1877,6 +1889,7 @@ function extractTribeHtmlEventsFromHtml(html, venue) {
         categories: categoryNames.join(' '),
         fallbackCategory: venue.category || 'all'
       }),
+      eventPlace: icsTechPlace([venueName, venueAddress].filter(Boolean).join(', ')),
       price,
       eventUrl,
       city
@@ -2184,6 +2197,8 @@ function parseExtractedEvents(rawText, venueName, extractorLabel) {
   if (!Array.isArray(events)) {
     throw new Error(`${extractorLabel} returned non-array JSON for ${venueName}`);
   }
+  // Only structured extractors can attest a physical event address.
+  for (const event of events) if (event && typeof event === 'object') delete event.eventPlace;
   return events;
 }
 

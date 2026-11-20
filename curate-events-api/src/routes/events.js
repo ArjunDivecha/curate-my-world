@@ -28,6 +28,8 @@ import TicketmasterClient from '../clients/TicketmasterClient.js';
 import { VenueScraperClient } from '../clients/VenueScraperClient.js';
 import WhitelistClient from '../clients/WhitelistClient.js';
 import { universityTalksClient } from '../clients/UniversityTalksClient.js';
+import { techCalendarClient } from '../clients/TechCalendarClient.js';
+import { mergeLocalTechEvents } from '../utils/techLocation.js';
 import { sceneFClient } from '../clients/SceneFClient.js';
 import { LocationFilter } from '../utils/locationFilter.js';
 import { DateFilter } from '../utils/dateFilter.js';
@@ -130,6 +132,11 @@ function ensureAllCategoriesPayloadShape(payload = {}) {
   const supportedCategories = [...SUPPORTED_CATEGORIES];
   const eventsByCategory = { ...(payload.eventsByCategory || {}) };
   const categoryStats = { ...(payload.categoryStats || {}) };
+  if (Array.isArray(eventsByCategory.technology)) {
+    eventsByCategory.tech = [...(eventsByCategory.tech || []), ...eventsByCategory.technology];
+    delete eventsByCategory.technology;
+    delete categoryStats.technology;
+  }
 
   supportedCategories.forEach((category) => {
     if (!Array.isArray(eventsByCategory[category])) {
@@ -171,17 +178,30 @@ function mergeTalks(existing, talks) {
   return [...existing.filter(e => !incoming.has(occurrence(e))), ...talks];
 }
 
-function withCalendarEvents(payload, showtimes, talks) {
-  if (!showtimes.length && !talks.length) return payload;
+function localTechForSearch(events, location) {
+  const verified = mergeLocalTechEvents(events);
+  if (/^(san francisco(?:,?\s*(?:ca|california))?|(?:san francisco )?bay area)$/i.test(String(location).trim())) return verified;
+  const [city, region, ...extra] = String(location).toLowerCase().split(',').map(part => part.trim());
+  if (extra.length || (region && !['ca', 'california'].includes(region))) return [];
+  return verified.filter(event => event.city.toLowerCase() === city);
+}
+
+function getTechCalendarEvents(location, dateRange) {
+  return filterCalendarEvents(localTechForSearch(techCalendarClient.getEvents(), location), location, dateRange);
+}
+
+function withCalendarEvents(payload, showtimes, talks, newTech, location) {
+  const tech = localTechForSearch([...(payload.eventsByCategory.tech || []), ...newTech], location);
+  const oldTechCount = (payload.eventsByCategory.tech || []).length;
   const movies = [...payload.eventsByCategory.movies, ...showtimes];
   const lectures = mergeTalks(payload.eventsByCategory.lectures, talks);
   return {
     ...payload,
-    eventsByCategory: { ...payload.eventsByCategory, movies, lectures },
-    categoryStats: { ...payload.categoryStats,
+    eventsByCategory: { ...payload.eventsByCategory, movies, lectures, tech },
+    categoryStats: { ...payload.categoryStats, tech: { ...payload.categoryStats.tech, count: tech.length },
       movies: { ...payload.categoryStats.movies, count: movies.length },
       lectures: { ...payload.categoryStats.lectures, count: lectures.length } },
-    totalEvents: payload.totalEvents + showtimes.length + lectures.length - payload.eventsByCategory.lectures.length
+    totalEvents: payload.totalEvents + tech.length - oldTechCount + showtimes.length + lectures.length - payload.eventsByCategory.lectures.length
   };
 }
 
@@ -311,7 +331,8 @@ export async function triggerBackgroundAllCategoriesRefresh(requestKey, opts) {
           return !c || normalizeCategory(c) === category;
         })
         .map(ev => (ev.category ? ev : { ...ev, category }));
-      return { category, events: catFiltered, count: catFiltered.length };
+      const events = category === 'tech' ? localTechForSearch(catFiltered, location) : catFiltered;
+      return { category, events, count: events.length };
     });
 
     const results = await Promise.all(categoryPromises);
@@ -415,7 +436,8 @@ router.get('/all-categories', async (req, res) => {
   const includeWhitelist = selectedProviders.has('whitelist');
   const showtimes = includeVenueScraper ? filterCalendarEvents(sceneFClient.getEvents(), location, date_range) : [];
   const talks = includeVenueScraper ? filterCalendarEvents(universityTalksClient.getEvents(), location, date_range) : [];
-  const calendarsLoading = includeVenueScraper && (sceneFClient.loading || universityTalksClient.loading);
+  const newTech = includeVenueScraper ? getTechCalendarEvents(location, date_range) : [];
+  const calendarsLoading = includeVenueScraper && (sceneFClient.loading || universityTalksClient.loading || techCalendarClient.loading);
 
   // Postgres-backed cache: ALWAYS serve cached data if it exists.
   // This endpoint NEVER makes live TM API calls.
@@ -447,7 +469,7 @@ router.get('/all-categories', async (req, res) => {
         duration: `${duration}ms`
       });
       res.json({
-        ...withCalendarEvents(hydratedPayload, showtimes, talks),
+        ...withCalendarEvents(hydratedPayload, showtimes, talks, newTech, location),
         backgroundRefreshing: shouldRefresh || _bgRefreshInProgress || calendarsLoading || !!hydratedPayload.backgroundRefreshing,
         metadata: {
           ...(hydratedPayload.metadata || {}),
@@ -517,7 +539,7 @@ router.get('/all-categories', async (req, res) => {
         : 'The Ticketmaster and venue cache is unavailable. It is rebuilt at 6:00 AM Pacific.',
       requestId: `all_categories_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`
     }
-  }, showtimes, talks));
+  }, showtimes, talks, newTech, location));
   logResponse(logger, res, 'allCategoriesEvents-empty', duration, { totalEvents: 0 });
   if (shouldRefresh) {
     triggerBackgroundAllCategoriesRefresh(requestKey, {
@@ -536,7 +558,7 @@ router.get('/refresh-status', async (req, res) => {
   const health = await venueScraperClient.getHealthStatus();
   const refreshingAllCategories = _bgRefreshInProgress;
   res.json({
-    refreshing: (health.backgroundRefreshing || false) || refreshingAllCategories || sceneFClient.loading || universityTalksClient.loading,
+    refreshing: (health.backgroundRefreshing || false) || refreshingAllCategories || sceneFClient.loading || universityTalksClient.loading || techCalendarClient.loading,
     lastUpdated: health.lastUpdated || null,
     ageHours: health.ageHours,
     isStale: health.isStale || false,
@@ -698,7 +720,14 @@ router.get('/:category', async (req, res) => {
       sourceStats[talk.source] ??= { count: 0 };
       sourceStats[talk.source].count++;
     }
-    const events = [...mergeTalks(dateFilterResult.filteredEvents, talks), ...showtimes];
+    const tech = normalizeCategory(category) === 'tech' ? getTechCalendarEvents(location, date_range) : [];
+    for (const event of tech) {
+      sourceStats[event.source] ??= { count: 0 };
+      sourceStats[event.source].count++;
+    }
+    const events = normalizeCategory(category) === 'tech'
+      ? localTechForSearch([...dateFilterResult.filteredEvents, ...tech], location)
+      : [...mergeTalks(dateFilterResult.filteredEvents, talks), ...showtimes];
     const result = {
       success: true,
       events,
@@ -862,10 +891,11 @@ router.get('/:category/ticketmaster', async (req, res) => {
 
     const processingTime = Date.now() - startTime;
 
+    const events = normalizeCategory(category) === 'tech' ? localTechForSearch(response.events || [], location) : response.events || [];
     res.json({
       success: response.success,
-      events: response.events || [],
-      count: response.count || 0,
+      events,
+      count: events.length,
       source: 'ticketmaster',
       processingTime,
       timestamp: new Date().toISOString(),
@@ -913,10 +943,11 @@ router.get('/:category/venue-scraper', async (req, res) => {
 
     const processingTime = Date.now() - startTime;
 
+    const events = normalizeCategory(category) === 'tech' ? localTechForSearch(response.events || [], location) : response.events || [];
     res.json({
       success: response.success,
-      events: response.events || [],
-      count: response.count || 0,
+      events,
+      count: events.length,
       source: 'venue_scraper',
       processingTime,
       timestamp: new Date().toISOString(),

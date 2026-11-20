@@ -84,3 +84,9 @@ Important consumers:
 ## Psychology & Child Development
 
 The Lectures filter includes a curated topic supplied by `UniversityTalksClient`. Berkeley's Institute of Human Development publishes dated rows on its colloquium schedule. Stanford Psychology publishes its seminar titles and speakers on department detail pages. Stanford's Localist API supplies public WorkLife and Psychiatry programs about parenting and child development. The API refreshes these sources in the background at startup and every six hours. A failed source retains its last successful listings for up to 48 hours. Attendance format and audience are separate fields. Campus seminar listings with unspecified visitor access are labeled accordingly.
+
+## Tech locations
+
+Tech lists physical events in the nine-county Bay Area, including hybrid events with a local venue. It uses the event's published city, state and country, a structured calendar location, or an identified UC Berkeley campus venue. An organizer's home city, a regional calendar label and an unspecified location cannot qualify an event. The same rule applies when serving an older database snapshot.
+
+Luma's Bay Area Tech and AI discovery pages, the AI-SF calendar, and Berkeley's computing and data science calendar refresh hourly in the background. Failed feeds retain their last successful data for up to 24 hours. Listings carry the event link and city even when the organizer discloses the street address only after registration.

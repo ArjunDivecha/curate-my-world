@@ -31,6 +31,7 @@ const getSourceLabel = (source: string): string => {
     venue_scraper: 'Venue Scraper',
     scenef: 'SceneF',
     uc_berkeley: 'UC Berkeley',
+    luma: 'Luma',
     stanford: 'Stanford',
     whitelist: '⭐ Whitelist',
   };
