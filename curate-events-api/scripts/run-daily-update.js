@@ -3,6 +3,7 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 import { spawn } from 'child_process';
 import dotenv from 'dotenv';
+import { dailyUpdateDiagnostic } from '../src/utils/dailyUpdateDiagnostic.js';
 import {
   completeDailyUpdateRun,
   insertDailyUpdateRun,
@@ -383,6 +384,17 @@ function buildMarkdownReport({
   return lines.join('\n') + '\n';
 }
 
+async function sendScheduledDiagnostic(summary, failures = []) {
+  if (typeof process.send !== 'function' || !process.connected) return;
+  await new Promise(resolve => {
+    try {
+      process.send(dailyUpdateDiagnostic(summary, failures), () => resolve());
+    } catch {
+      resolve();
+    }
+  });
+}
+
 async function main() {
   const startedAt = new Date().toISOString();
   const dateStamp = formatPacificDateStamp();
@@ -514,6 +526,8 @@ async function main() {
       });
     }
 
+    await sendScheduledDiagnostic(finalSummary, failures);
+
     if (finalStatus === 'failed') {
       process.exitCode = 1;
     }
@@ -560,6 +574,7 @@ async function main() {
       });
     }
 
+    await sendScheduledDiagnostic(finalSummary);
     process.exitCode = 1;
   }
 }

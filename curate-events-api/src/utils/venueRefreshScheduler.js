@@ -13,6 +13,7 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 import { spawn } from 'child_process';
 import { createLogger } from './logger.js';
+import { scheduledUpdateLog } from './dailyUpdateDiagnostic.js';
 
 const logger = createLogger('VenueRefreshScheduler');
 
@@ -99,16 +100,18 @@ function getNextRunTimestampMs({ timeZone, hour, minute }) {
 function spawnDailyUpdate() {
   try {
     const child = spawn('node', [DAILY_UPDATE_SCRIPT], {
-      stdio: 'ignore',
+      stdio: ['ignore', 'ignore', 'ignore', 'ipc'],
       env: { ...process.env }
     });
     logger.info('Scheduled daily update triggered', { script: DAILY_UPDATE_SCRIPT, pid: child.pid || null });
-    child.on('exit', (code) => {
-      if (code === 0) {
-        logger.info('Scheduled daily update completed successfully');
-      } else {
-        logger.error('Scheduled daily update failed', { exitCode: code });
-      }
+    let diagnostic;
+    child.on('message', (message) => {
+      if (message?.kind === 'daily-update-result') diagnostic = message;
+    });
+    // 'close' follows process exit and stdio/IPC closure.
+    child.on('close', (code, signal) => {
+      const result = scheduledUpdateLog(code, signal, diagnostic);
+      logger[result.level](result.message, result.detail);
     });
     child.on('error', (error) => {
       logger.error('Scheduled daily update spawn error', { error: error.message });
