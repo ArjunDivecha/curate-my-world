@@ -59,3 +59,40 @@ Two stretches of work on Squirtle (Curate My World), both finished and verified 
 ---
 SESSION END: 2026-10-17 21:35 PDT | Agent: Claude Code (auto, sessionend, session b49abcbf)
 ---
+
+---
+SESSION START: 2026-12-02 18:29 PST | Agent: Claude Code (auto, idle, session 68ae222a)
+---
+
+### Session Summary
+Wrote and committed a status memo for the Squirtle repo (commit `3e0a3b1`): about a quarter of the venue registry produces nothing, and the scraper couldn't tell because Jina reports dead pages as successes. Memo covers Firecrawl Local as a health checker (not a Jina replacement), the scraper fix in commit `6737b70`, the four groups in the review spreadsheet, four pending decisions for Arjun, file paths, and the command to rerun the health check.
+
+Memo: `/Users/arjundivecha/Dropbox/AAA Backup/A Working/Curate-My-World Squirtle/docs/venue-registry-health-2026-12-02.md`
+
+### Decisions Made
+- The scraper fix `6737b70` is not to be pushed on its own.
+
+### Constraints & Gotchas
+- The auto-checkpoint hook created its own local commit `44f2618` ("checkpoint (auto)", 17:18) that swept in work that was already uncommitted before this session:
+  - `data/venue-candidates/svda-local-2026-08-24/` (August venue-discovery data, about 2,300 lines)
+  - `llmchat.md`
+  - `.llmchat.lock`
+  - two agent notes
+- `main` is now three commits ahead of GitHub (`6737b70`, `44f2618`, `3e0a3b1`), so a push would send the checkpoint along with the fix and memo.
+- The same kind of sweep happened in July and was reset out then.
+- Memo caveats:
+  - The event comparison used February's cache, not the live one.
+  - A few "dead" venues are false alarms.
+  - The wrong-site list is Claude's judgment, not verified.
+
+### Open Questions
+- Does Arjun want the August venue-discovery data and the other swept files in git, or should `44f2618` be reset out before pushing?
+- The four pending venue decisions are listed in the memo and still need Arjun's answers.
+
+### Context for Next Session
+- Nothing has been pushed. Before any push, resolve `44f2618`.
+- To rerun the health check, use the command given in the memo.
+
+---
+SESSION END: 2026-12-02 18:29 PST | Agent: Claude Code (auto, idle, session 68ae222a)
+---
