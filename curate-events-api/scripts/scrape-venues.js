@@ -174,6 +174,20 @@ function getMarkdownLimitForVenue(venue) {
   return MARKDOWN_LENGTH_OVERRIDES[domain] || DEFAULT_MAX_MARKDOWN_LENGTH;
 }
 
+/**
+ * Read the venue page's own HTTP error status from Jina Reader's header block.
+ * Jina puts "Title:", "URL Source:", optional "Warning:" lines before "Markdown Content:".
+ * Only that header block is searched, so page text mentioning "error 404" can't trigger it.
+ * @returns {number|null} the target's 4xx/5xx status, or null when Jina reported none
+ */
+function getJinaTargetErrorStatus(markdown) {
+  const text = String(markdown || '');
+  const bodyStart = text.indexOf('Markdown Content:');
+  const header = bodyStart >= 0 ? text.slice(0, bodyStart) : text.slice(0, 1500);
+  const match = header.match(/^Warning:\s*Target URL returned error (\d{3})/m);
+  return match ? Number(match[1]) : null;
+}
+
 async function fetchViaJina(calendarUrl, { maxMarkdownLength = DEFAULT_MAX_MARKDOWN_LENGTH, maxAttempts = 3 } = {}) {
   const jinaUrl = `${JINA_READER_BASE}/${calendarUrl}`;
   const headers = {
@@ -207,6 +221,18 @@ async function fetchViaJina(calendarUrl, { maxMarkdownLength = DEFAULT_MAX_MARKD
       }
 
       let markdown = await response.text();
+      // Jina answers 200 even when the venue's own page is gone, and reports the target's
+      // status only in its header block ("Warning: Target URL returned error 404: Not Found").
+      // Without this check a dead calendar_url is sent to the extraction model as if it were
+      // a calendar and recorded as a success with 0 events. 404/410 are permanent, so fail
+      // without retrying; the error path below preserves the venue's previous events.
+      const targetStatus = getJinaTargetErrorStatus(markdown);
+      if (targetStatus === 404 || targetStatus === 410) {
+        const error = new Error(`Calendar page gone: target URL returned ${targetStatus} (fix calendar_url in venue-registry.json)`);
+        error.retryable = false;
+        error.code = 'TARGET_NOT_FOUND';
+        throw error;
+      }
       // Truncate long pages
       if (markdown.length > maxMarkdownLength) {
         markdown = markdown.substring(0, maxMarkdownLength) + '\n\n[... truncated ...]';
