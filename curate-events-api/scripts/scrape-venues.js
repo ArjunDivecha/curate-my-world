@@ -130,6 +130,12 @@ function getOpenRouterKey() {
     const match = envContent.match(/^\s*OPENROUTER_API_KEY\s*=\s*["']?([^"'\s#]+)/m);
     if (match) return match[1].trim();
   } catch {}
+  // On Railway there is no .env file (gitignored); the service's own OPENROUTER_API_KEY
+  // variable is the project key there. Only honoured on Railway, so a local run still
+  // never picks up an inherited shell key.
+  if (process.env.RAILWAY_ENVIRONMENT && process.env.OPENROUTER_API_KEY) {
+    return process.env.OPENROUTER_API_KEY.trim();
+  }
   return null;
 }
 
@@ -2421,7 +2427,7 @@ async function main() {
     // Validate extractor credentials
     const openRouterApiKey = getOpenRouterKey();
     if (!openRouterApiKey) {
-      console.error('ERROR: OPENROUTER_API_KEY not found in the repo-root .env.');
+      console.error('ERROR: OPENROUTER_API_KEY not found in the repo-root .env (or, on Railway, the service variable).');
       if (scrapeRunId) {
         await completeVenueScrapeRun(scrapeRunId, { status: 'error', error: 'extractor API key missing' });
         scrapeRunCompleted = true;
