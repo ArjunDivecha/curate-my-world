@@ -42,7 +42,7 @@ USAGE
     python3 scripts/search_discovery_bakeoff.py --run-dir <RUN> [--stage search|extract|score|all] [--smoke]
 
 NOTES
-    Spends a small amount on each provider's API (about 24 calls each; SerpApi 48) and on
+    Spends a small amount on each provider's API (24 calls each; SerpApi 72, three city searches per slot) and on
     LLM extraction through OpenRouter. The extraction model is resolved at run time; no
     model ID is hardcoded. Fail is fail: a provider that errors is recorded as an error,
     never as zero events.
@@ -61,7 +61,13 @@ REGIONS = {
     "core": "San Francisco, Oakland or Berkeley",
     "outer": "San Jose, the Peninsula, Marin or elsewhere in the San Francisco Bay Area outside San Francisco",
 }
-SERP_LOC = {"core": "San Francisco", "outer": "San Jose"}
+# Google Events ignores paging and date chips (measured 2026-12-06: identical results), and a
+# city-level query returns up to 30 events with almost no overlap between cities. So SerpApi
+# gets three city searches per (category, region) slot: 72 searches in all, versus 24 for the others.
+SERP_CITIES = {"core": ["San Francisco", "Oakland", "Berkeley"], "outer": ["San Jose", "Palo Alto", "Walnut Creek"]}
+SERP_KW = {"music": "concerts", "theatre": "theater", "comedy": "comedy shows", "movies": "film screenings", "art": "art events",
+           "food": "food events", "tech": "tech events", "lectures": "author talks and lectures", "kids": "kids events",
+           "desi": "indian events", "dance": "dance performances", "lgbtq": "drag shows"}
 # category -> (natural-language subject, short keyword phrase for Google Events)
 CATEGORIES = {
     "music": ("live music concerts and club shows", "concerts live music"),
@@ -92,7 +98,7 @@ def log(msg):
 
 
 def atomic_write(path, text):
-    tmp = path + ".tmp"
+    tmp = f"{path}.{os.getpid()}.tmp"
     with open(tmp, "w") as f:
         f.write(text)
     os.replace(tmp, path)
@@ -180,30 +186,30 @@ def p_parallel(K, cat, region):
 
 
 def p_serpapi(K, cat, region):
-    pages, events = [], []
-    for start in (0, 10):
-        q = urllib.parse.urlencode({"engine": "google_events", "q": f"{CATEGORIES[cat][1]} in {SERP_LOC[region]} Bay Area",
-                                    "htichips": "date:next_week" if dt.date.today() < WIN_START else "date:week",
-                                    "hl": "en", "gl": "us", "start": start, "api_key": K["SERPAPI_API_KEY"]})
+    raws, pages = [], []
+    for city in SERP_CITIES[region]:
+        q = urllib.parse.urlencode({"engine": "google_events", "q": f"{SERP_KW[cat]} in {city}", "hl": "en", "gl": "us", "api_key": K["SERPAPI_API_KEY"]})
         raw = http("GET", f"https://serpapi.com/search.json?{q}")
-        pages.append({k: v for k, v in raw.items() if k != "search_parameters"})
-        evs = raw.get("events_results") or []
-        events += evs
-        if len(evs) < 10:
-            break
-    # one synthetic "page" holding the structured events, so the same extractor and checks apply
-    lines = [f"- {e.get('title')} | {(e.get('date') or {}).get('when')} | {', '.join(e.get('address') or [])} | {(e.get('venue') or {}).get('name', '')} | {e.get('link')}" for e in events]
-    return {"pages": pages}, ([{"url": f"serpapi:google_events:{cat}:{region}", "title": "Google Events results", "text": "\n".join(lines)}] if lines else [])
+        raw.pop("search_parameters", None)
+        raws.append(raw)
+        events = raw.get("events_results") or []
+        # one synthetic "page" per city holding the structured events, so the same extractor and checks apply
+        lines = [f"- {e.get('title')} | {(e.get('date') or {}).get('when')} 2026 | {', '.join(e.get('address') or [])} | {(e.get('venue') or {}).get('name', '')} | {e.get('link')}" for e in events]
+        if lines:
+            pages.append({"url": f"serpapi:google_events:{cat}:{city}", "title": f"Google Events results for {SERP_KW[cat]} in {city}, retrieved 2026-12-06 (upcoming events)", "text": "\n".join(lines)})
+    return {"searches": raws}, pages
 
 
 FUNCS = {"exa": p_exa, "perplexity": p_perplexity, "firecrawl": p_firecrawl, "tavily": p_tavily, "parallel": p_parallel, "serpapi": p_serpapi}
 
 
-def stage_search(K, smoke):
+def stage_search(K, smoke, only=None):
     os.makedirs(f"{RUN}/raw", exist_ok=True)
     jobs = [(p, c, r) for p in PROVIDERS for c in CATEGORIES for r in REGIONS]
     if smoke:
         jobs = [(p, "theatre", "core") for p in PROVIDERS]
+    if only:
+        jobs = [j for j in jobs if j[0] in only]
     done = [0]
 
     def one(job):
@@ -229,7 +235,7 @@ def stage_search(K, smoke):
         for j in [j for j in jobs if j[0] == p]:
             one(j)
     with cf.ThreadPoolExecutor(len(PROVIDERS)) as ex:
-        list(ex.map(run_provider, PROVIDERS))
+        list(ex.map(run_provider, sorted({j[0] for j in jobs})))
 
 
 # ---- extraction ----------------------------------------------------------------------
@@ -322,8 +328,10 @@ def toks(s):
 def same(a, b):
     if not a or not b:
         return False
+    if min(len(a), len(b)) < 2:  # one-word titles ("Kids", "Raven") only match exactly
+        return a == b
     inter = len(a & b)
-    return inter / min(len(a), len(b)) >= 0.8 and inter >= min(2, min(len(a), len(b)))
+    return inter / min(len(a), len(b)) >= 0.8 and inter >= 2
 
 
 def stage_score():
@@ -407,10 +415,10 @@ def stage_score():
     cat["union_not_on_site"] = union_new.reindex(cat.index, fill_value=0)
     cat["site_events_in_window"] = [len(site_win.get(c, ())) for c in cat.index]
     with pd.ExcelWriter(f"{RUN}/results.xlsx") as xw:
-        prov_df.to_excel(xw, "by_provider", index=False)
-        cat.to_excel(xw, "by_category")
-        df.sort_values(["category", "event_id", "provider"]).to_excel(xw, "all_events", index=False)
-        pd.DataFrame(page_rows).to_excel(xw, "pages", index=False)
+        prov_df.to_excel(xw, sheet_name="by_provider", index=False)
+        cat.to_excel(xw, sheet_name="by_category")
+        df.sort_values(["category", "event_id", "provider"]).to_excel(xw, sheet_name="all_events", index=False)
+        pd.DataFrame(page_rows).to_excel(xw, sheet_name="pages", index=False)
     pages = pd.DataFrame(page_rows)
     summary = {"window": [WIN_START.isoformat(), WIN_END.isoformat()], "extraction_errors": errs,
                "union_distinct_valid_events": int(v.event_id.nunique()), "union_not_on_site": int(v[~v.on_site].event_id.nunique()),
@@ -429,13 +437,14 @@ def main():
     ap.add_argument("--run-dir", required=True)
     ap.add_argument("--stage", default="all", choices=["search", "extract", "score", "all"])
     ap.add_argument("--smoke", action="store_true", help="one query per provider only")
+    ap.add_argument("--providers", default="", help="comma list; limit the search stage to these providers")
     a = ap.parse_args()
     RUN = a.run_dir
     os.makedirs(RUN, exist_ok=True)
     K = load_keys()
     t0 = time.time()
     if a.stage in ("search", "all"):
-        stage_search(K, a.smoke)
+        stage_search(K, a.smoke, [x for x in a.providers.split(",") if x])
     if a.stage in ("extract", "all"):
         sys.path.insert(0, "/Users/arjundivecha/code/claude-skills/_shared")
         from latest_model import resolve
