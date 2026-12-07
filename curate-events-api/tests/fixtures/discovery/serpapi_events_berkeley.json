@@ -1,0 +1,135 @@
+{
+ "events_results": [
+  {
+   "title": "Chanticleer",
+   "type": "Holiday choral concert",
+   "date": {
+    "start_date": "Dec 12",
+    "when": "Dec 12, 7:00 PM"
+   },
+   "venue": {
+    "name": "First Congregational Church of Berkeley"
+   },
+   "address": [
+    "First Congregational Church of Berkeley",
+    "Berkeley, CA"
+   ],
+   "ticket_info": [
+    {
+     "source": "bandsintown.com",
+     "link": "https://www.bandsintown.com/e/108629325?app_id=ggl_feed&came_from=289&utm_medium=web&utm_source=ggl_feed&utm_campaign=event",
+     "link_type": "tickets"
+    }
+   ],
+   "thumbnail": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRucruMZJz5NXfIZNtxTrGCWKcfNxkrFEdPq_cW4614bZDR-qopBZww5g0lOcJNqNcO_aUngsAR2LsCWU0"
+  },
+  {
+   "title": "Bobby McFerrin and Motion - Circlesongs",
+   "type": "Improvisational vocal music",
+   "date": {
+    "start_date": "Dec 7",
+    "when": "Dec 7, 12:00 PM"
+   },
+   "venue": {
+    "name": "The Freight"
+   },
+   "address": [
+    "The Freight",
+    "Berkeley, CA"
+   ],
+   "ticket_info": [
+    {
+     "source": "vividseats.com",
+     "link": "https://www.vividseats.com/bobby-mcferrin-tickets-berkeley-freight-and-salvage-12-7-2026/production/7953345?utm_content={GOOGLE-ADS-CLICK-SOURCE}&utm_medium=google-events-feed",
+     "link_type": "tickets"
+    }
+   ],
+   "thumbnail": "https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcQFNBPgiEMibx9ySdpjSRL8m9SEu2CcqxcfmJsGe15x-luZCpgvMMNPfuMGq_rLwwo1vj8bfiGawHYR0HU"
+  },
+  {
+   "title": "Family Holiday Concert with The Story Time Band",
+   "type": "Family holiday concert",
+   "date": {
+    "start_date": "Dec 13",
+    "when": "Dec 13, 11:00 AM"
+   },
+   "venue": {
+    "name": "The Freight"
+   },
+   "address": [
+    "The Freight",
+    "Berkeley, CA"
+   ],
+   "thumbnail": "https://serpapi.com/searches/6b163f905393819d8ddf6f2c/images/DQmjXXBmCDbqLbQ-V8S73ygLqQh8ezHZVpm6p3E7chc.jpg"
+  },
+  {
+   "title": "7th Annual Holiday Strings Concert",
+   "type": "Holiday string concert",
+   "date": {
+    "start_date": "Dec 13",
+    "when": "Dec 13, 1:00 PM"
+   },
+   "venue": {
+    "name": "Walden Center & School"
+   },
+   "address": [
+    "Walden Center & School",
+    "Berkeley, CA"
+   ],
+   "ticket_info": [
+    {
+     "source": "facebook.com",
+     "link": "https://www.facebook.com/events/walden-center-school-2446-mckinley-avenue-berkeley-ca-94703-us/7th-annual-holiday-strings-concert/1485243866899378/",
+     "link_type": "tickets"
+    }
+   ],
+   "thumbnail": "https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcTHK6mDbxssWFPa5uOBAO_sqrTaQg-Q5_KxhTBF_nsjx-K3-Wa0v7IT16lIX0qHd2FIDMWfwYPKbIHn6-o"
+  },
+  {
+   "title": "Kyran Daniel - Like The Night Itself Tour 2026",
+   "type": "Live guitar performance",
+   "date": {
+    "start_date": "Dec 11",
+    "when": "Dec 11, 8:00 PM"
+   },
+   "venue": {
+    "name": "The Back Room"
+   },
+   "address": [
+    "The Back Room",
+    "Berkeley, CA"
+   ],
+   "ticket_info": [
+    {
+     "source": "facebook.com",
+     "link": "https://www.facebook.com/events/1984-bonita-ave-berkeley-ca-94704-usa/kyran-daniel-like-the-night-itself-tour-2026/3765328853605417/",
+     "link_type": "tickets"
+    }
+   ],
+   "thumbnail": "https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcSdFr7RjJAtzYFcch_RZTQhG9jfTcfjUwDa586yDwqp884lQyl1dkXavFoTELDM1ULbOXJ4YXj8mMca3WM"
+  },
+  {
+   "title": "The Wooten Brothers",
+   "type": "Live music concert",
+   "date": {
+    "start_date": "Dec 10",
+    "when": "Dec 10, 8:00 PM"
+   },
+   "venue": {
+    "name": "The UC Theatre Taube Family Music Hall"
+   },
+   "address": [
+    "The UC Theatre Taube Family Music Hall",
+    "Berkeley, CA"
+   ],
+   "ticket_info": [
+    {
+     "source": "bandsintown.com",
+     "link": "https://www.bandsintown.com/e/1039469360?app_id=ggl_feed&came_from=289&utm_medium=web&utm_source=ggl_feed&utm_campaign=event",
+     "link_type": "tickets"
+    }
+   ],
+   "thumbnail": "https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcQigb7FGAwtMSGnJq3Yklz4DmdT7qJnq5cFO58gC5RaSdCF19D5cTFzTuySy3soFruMjJ-bGeR-GHklNMg"
+  }
+ ]
+}

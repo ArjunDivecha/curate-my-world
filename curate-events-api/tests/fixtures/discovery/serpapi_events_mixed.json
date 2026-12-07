@@ -1,0 +1,82 @@
+{
+ "events_results": [
+  {
+   "title": "Seong-Jin Cho",
+   "type": "Classical piano concert",
+   "date": {
+    "start_date": "Jan 29",
+    "when": "Jan 29"
+   },
+   "venue": {
+    "name": "Louise M. Davies Symphony Hall"
+   },
+   "address": [
+    "Louise M. Davies Symphony Hall",
+    "San Francisco, CA"
+   ],
+   "thumbnail": "https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcR4HQpjSX5kRHPj6xIphU86U0cEYkvHBAVyjVx0GCKUJCTjGEmkcd8N8rm5xHycpb1pAIcXTwrBQuCsNpQ"
+  },
+  {
+   "title": "The Hot Baked Goods",
+   "type": "Live jazz & dancing",
+   "date": {
+    "start_date": "Dec 8",
+    "when": "Dec 8"
+   },
+   "venue": {
+    "name": "Blondie's Bar"
+   },
+   "address": [
+    "Blondie's Bar",
+    "San Francisco, CA"
+   ],
+   "thumbnail": "https://serpapi.com/searches/6b163fba2588282d8cf5d892/images/dzNkfB_66YPpTXt6KYwv0-yAeMK4wxe-3f45h93lQJs.jpg"
+  },
+  {
+   "title": "Family Matinee: Adam Shulman & San Francisco Girls Chorus",
+   "type": "Family jazz matinee",
+   "date": {
+    "start_date": "Dec 12",
+    "when": "Dec 12, 11:00 AM"
+   },
+   "venue": {
+    "name": "SFJAZZ"
+   },
+   "address": [
+    "SFJAZZ",
+    "San Francisco, CA"
+   ],
+   "ticket_info": [
+    {
+     "source": "ronniesawesomelist.com",
+     "link": "https://www.ronniesawesomelist.com/holiday-music-1/family-matinee-at-sfjazz-adam-shulman-san-francisco-girls-chorus",
+     "link_type": "tickets"
+    }
+   ],
+   "thumbnail": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ3FdTOw5Vmdpcc7tmsIxq7gCmTzCnmv_33KqZMhrT5VOV8ANIgfnI0iM4q11Wkq9HQ87TRY1uO-Rl4JcA"
+  },
+  {
+   "title": "Holiday Concert",
+   "type": "Holiday music",
+   "date": {
+    "start_date": "Dec 20",
+    "when": "Dec 20, 11:30 AM"
+   },
+   "venue": {
+    "name": "Ghirardelli Square"
+   },
+   "address": [
+    "Ghirardelli Square",
+    "San Francisco, CA"
+   ],
+   "ticket_info": [
+    {
+     "source": "adrianquince.com",
+     "link": "https://adrianquince.com/events/2026-12-20/ghirardelli-square-holiday-concert",
+     "link_type": "tickets"
+    }
+   ],
+   "thumbnail": "https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcTgBzbh4owY_O7GEznqAuvHE-ZUdTqRWhcrseRPgMSRDN146HnavLnfPJreu9HSBlQOhA-9M9vEZdjEBDU"
+  }
+ ]
+}

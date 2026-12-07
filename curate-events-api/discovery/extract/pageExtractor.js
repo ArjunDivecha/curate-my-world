@@ -141,7 +141,7 @@ export async function extractPage({ url, title, text, from, to, ctx }) {
     answer = await chatJson({
       system: systemPrompt(from, to, pacificDate()),
       user: `URL: ${url || ''}\nTITLE: ${title || ''}\n\nPAGE TEXT:\n${body}`,
-      maxTokens: 6000,
+      maxTokens: 16000,
     });
   } catch (err) { stats.failures++; throw err; }
   const { events, drops } = validate(answer?.events, { text: body, title, url, from, to });

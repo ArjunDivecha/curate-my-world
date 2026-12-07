@@ -1,0 +1,578 @@
+{
+ "_embedded": {
+  "events": [
+   {
+    "name": "WATERPARKS - THE (ALMOST) NO BARRICADE TOUR",
+    "type": "event",
+    "id": "G5vYZ_85TOb9z",
+    "url": "https://www.ticketmaster.com/waterparks-the-almost-no-barricade-tour-sacramento-california-12-07-2026/event/1C006502FF8185F8",
+    "images": [
+     {
+      "ratio": "16_9",
+      "url": "https://s1.ticketm.net/dam/a/dea/8645a764-a69a-4991-bc61-5af21fd55dea_TABLET_LANDSCAPE_16_9.jpg",
+      "width": 1024,
+      "height": 576,
+      "fallback": false
+     },
+     {
+      "ratio": "16_9",
+      "url": "https://s1.ticketm.net/dam/a/dea/8645a764-a69a-4991-bc61-5af21fd55dea_TABLET_LANDSCAPE_LARGE_16_9.jpg",
+      "width": 2048,
+      "height": 1152,
+      "fallback": false
+     },
+     {
+      "ratio": "16_9",
+      "url": "https://s1.ticketm.net/dam/a/dea/8645a764-a69a-4991-bc61-5af21fd55dea_RETINA_LANDSCAPE_16_9.jpg",
+      "width": 1136,
+      "height": 639,
+      "fallback": false
+     }
+    ],
+    "dates": {
+     "start": {
+      "localDate": "2026-12-07",
+      "localTime": "19:00:00",
+      "dateTime": "2026-12-08T03:00:00Z",
+      "dateTBD": false,
+      "dateTBA": false,
+      "timeTBA": false,
+      "noSpecificTime": false
+     },
+     "timezone": "America/Los_Angeles",
+     "status": {
+      "code": "onsale"
+     },
+     "spanMultipleDays": false
+    },
+    "classifications": [
+     {
+      "primary": true,
+      "segment": {
+       "id": "KZFzniwnSyZfZ7v7nJ",
+       "name": "Music"
+      },
+      "genre": {
+       "id": "KnvZfZ7vAeA",
+       "name": "Rock"
+      },
+      "subGenre": {
+       "id": "KZazBEonSMnZfZ7v6F1",
+       "name": "Pop"
+      },
+      "type": {
+       "id": "KZAyXgnZfZ7v7nI",
+       "name": "Undefined"
+      },
+      "subType": {
+       "id": "KZFzBErXgnZfZ7v7lJ",
+       "name": "Undefined"
+      },
+      "family": false
+     }
+    ],
+    "info": "DOORS:7PM SHOW:8PM This is an all ages show - everyone is welcome. NO RE-ENTRY All schedules and support bands are subject to change without notice or refund Tickets purchased from unofficial third party outlets cannot be verified by our box office. If you sell your tickets on a third party site we are not liable for any scan issue you may have. If you have an issue with a third party ticket purchase, you must contact the third party outlet directly. For details about accessible seating, accommodations, and venue access, please scroll down to the Accessible Tickets section below. We are a cashless venue. We accept Card and Mobile Pay.",
+    "nameOrigin": "custom",
+    "ticketTextLines": {
+     "en-us": {
+      "line6": "MON DEC 07 2026 DOORS 7PM ",
+      "line5": "1417 R STREET * SACRAMENTO",
+      "line4": "      ACE OF SPADES       ",
+      "line3": "THE (ALMOST) NO BARRICADE ",
+      "line2": "        WATERPARKS        ",
+      "line1": "   LIVE NATION PRESENTS   "
+     }
+    },
+    "_embedded": {
+     "venues": [
+      {
+       "name": "Ace of Spades",
+       "type": "venue",
+       "id": "KovZpZAJ6lvA",
+       "url": "https://www.ticketmaster.com/ace-of-spades-tickets-sacramento/venue/229953",
+       "locale": "en-us",
+       "postalCode": "95811",
+       "city": {
+        "name": "Sacramento"
+       },
+       "state": {
+        "name": "California",
+        "stateCode": "CA"
+       },
+       "country": {
+        "name": "United States Of America",
+        "countryCode": "US"
+       },
+       "address": {
+        "line1": "1417 R St."
+       },
+       "location": {
+        "longitude": "-121.49087928",
+        "latitude": "38.56999300"
+       },
+       "ada": {
+        "adaPhones": "Please visit https://www.aceofspadessac.com/accessibility for accessibility information and contact options.",
+        "adaCustomCopy": "For information about accessible seating, accommodations, and venue access, please visit the Ace of Spades accessibility page: https://www.aceofspadessac.com/accessibility\n\nAccessible seating and accommodations are limited and may vary by event.\n\n \n\nAdvance general admission ticket purchase is required.\n\nBox office information is subject to change.\n\n ",
+        "adaHours": "The Ace of Spades Box Office opens 1 hour before doors on show days only."
+       }
+      }
+     ]
+    }
+   },
+   {
+    "name": "The Polar Express",
+    "type": "event",
+    "id": "G5vYZ_929iigu",
+    "url": "https://www.ticketmaster.com/the-polar-express-sacramento-california-12-07-2026/event/1C006573D7B2CD4D",
+    "images": [
+     {
+      "ratio": "16_9",
+      "url": "https://s1.ticketm.net/dam/e/643/486f384e-876e-4b5f-ad03-86c190ac0643_TABLET_LANDSCAPE_16_9.jpg",
+      "width": 1024,
+      "height": 576,
+      "fallback": false
+     },
+     {
+      "ratio": "16_9",
+      "url": "https://s1.ticketm.net/dam/e/643/486f384e-876e-4b5f-ad03-86c190ac0643_EVENT_DETAIL_PAGE_16_9.jpg",
+      "width": 205,
+      "height": 115,
+      "fallback": false
+     },
+     {
+      "ratio": "16_9",
+      "url": "https://s1.ticketm.net/dam/e/643/486f384e-876e-4b5f-ad03-86c190ac0643_RETINA_PORTRAIT_16_9.jpg",
+      "width": 640,
+      "height": 360,
+      "fallback": false
+     }
+    ],
+    "dates": {
+     "start": {
+      "localDate": "2026-12-07",
+      "localTime": "19:00:00",
+      "dateTime": "2026-12-08T03:00:00Z",
+      "dateTBD": false,
+      "dateTBA": false,
+      "timeTBA": false,
+      "noSpecificTime": false
+     },
+     "timezone": "America/Los_Angeles",
+     "status": {
+      "code": "onsale"
+     },
+     "spanMultipleDays": false
+    },
+    "classifications": [
+     {
+      "primary": true,
+      "segment": {
+       "id": "KZFzniwnSyZfZ7v7nn",
+       "name": "Film"
+      },
+      "genre": {
+       "id": "KnvZfZ7vAkF",
+       "name": "Family"
+      },
+      "subGenre": {
+       "id": "KZazBEonSMnZfZ7vFlt",
+       "name": "Miscellaneous"
+      },
+      "type": {
+       "id": "KZAyXgnZfZ7v7nI",
+       "name": "Undefined"
+      },
+      "subType": {
+       "id": "KZFzBErXgnZfZ7v7lJ",
+       "name": "Undefined"
+      },
+      "family": false
+     }
+    ],
+    "info": "The Academy Award-winning team of Tom Hanks and director Robert Zemeckis (Forrest Gump, Cast Away) reunite for The Polar Express, an inspiring adventure based on the beloved children's book by Chris Van Allsburg. When a doubting young boy takes an extraordinary train ride to the North Pole, he embarks on a journey of self-discovery that shows him that the wonder of life never fades for those who believe. Directors Robert Zemeckis Production year 2004 Rating G Studio Warner Bros. Runtime 100 minutes Cast Tom Hanks, Nona Gaye, Peter Scolari, Leslie Zemeckis, Michael Jeter",
+    "pleaseNote": "6pm Doors 7pm Movie",
+    "nameOrigin": "custom",
+    "ticketTextLines": {
+     "en-us": {
+      "line6": "  MON DEC 7 2026 7:00 PM  ",
+      "line5": "                          ",
+      "line4": "      CREST THEATER       ",
+      "line3": "                          ",
+      "line2": "    THE POLAR EXPRESS     ",
+      "line1": "                          "
+     }
+    },
+    "_embedded": {
+     "venues": [
+      {
+       "name": "Crest Theater",
+       "type": "venue",
+       "id": "KovZpa9SGe",
+       "url": "https://www.ticketmaster.com/crest-theater-tickets-sacramento/venue/229443",
+       "locale": "en-us",
+       "postalCode": "95814",
+       "city": {
+        "name": "Sacramento"
+       },
+       "state": {
+        "name": "California",
+        "stateCode": "CA"
+       },
+       "country": {
+        "name": "United States Of America",
+        "countryCode": "US"
+       },
+       "address": {
+        "line1": "1013 K Street"
+       },
+       "location": {
+        "longitude": "-121.49341200",
+        "latitude": "38.57913700"
+       }
+      }
+     ]
+    }
+   },
+   {
+    "name": "Whitechapel - 20th Anniversary Tour",
+    "type": "event",
+    "id": "G5vYZ_GCnLwCd",
+    "url": "https://www.ticketmaster.com/whitechapel-20th-anniversary-tour-sacramento-california-12-07-2026/event/1C0064C3AA7F2383",
+    "images": [
+     {
+      "ratio": "16_9",
+      "url": "https://s1.ticketm.net/dam/a/b22/3a50641f-eeba-49df-847a-f236023aab22_TABLET_LANDSCAPE_16_9.jpg",
+      "width": 1024,
+      "height": 576,
+      "fallback": false
+     },
+     {
+      "ratio": "16_9",
+      "url": "https://s1.ticketm.net/dam/a/b22/3a50641f-eeba-49df-847a-f236023aab22_RETINA_LANDSCAPE_16_9.jpg",
+      "width": 1136,
+      "height": 639,
+      "fallback": false
+     },
+     {
+      "ratio": "4_3",
+      "url": "https://s1.ticketm.net/dam/a/b22/3a50641f-eeba-49df-847a-f236023aab22_CUSTOM.jpg",
+      "width": 305,
+      "height": 225,
+      "fallback": false
+     }
+    ],
+    "dates": {
+     "start": {
+      "localDate": "2026-12-07",
+      "localTime": "19:00:00",
+      "dateTime": "2026-12-08T03:00:00Z",
+      "dateTBD": false,
+      "dateTBA": false,
+      "timeTBA": false,
+      "noSpecificTime": false
+     },
+     "timezone": "America/Los_Angeles",
+     "status": {
+      "code": "onsale"
+     },
+     "spanMultipleDays": false
+    },
+    "classifications": [
+     {
+      "primary": true,
+      "segment": {
+       "id": "KZFzniwnSyZfZ7v7nJ",
+       "name": "Music"
+      },
+      "genre": {
+       "id": "KnvZfZ7vAvt",
+       "name": "Metal"
+      },
+      "subGenre": {
+       "id": "KZazBEonSMnZfZ7vaJ6",
+       "name": "Nu-Metal"
+      },
+      "type": {
+       "id": "KZAyXgnZfZ7v7nI",
+       "name": "Undefined"
+      },
+      "subType": {
+       "id": "KZFzBErXgnZfZ7v7lJ",
+       "name": "Undefined"
+      },
+      "family": false
+     }
+    ],
+    "nameOrigin": "custom",
+    "ticketTextLines": {
+     "en-us": {
+      "line6": " MON DEC 07 2026 7:00 PM  ",
+      "line5": "     SACRAMENTO - CA      ",
+      "line4": "        CHANNEL 24        ",
+      "line3": "  20TH ANNIVERSARY TOUR   ",
+      "line2": "       WHITECHAPEL        ",
+      "line1": " ANOTHER PLANET PRESENTS  "
+     }
+    },
+    "_embedded": {
+     "venues": [
+      {
+       "name": "Channel 24",
+       "type": "venue",
+       "id": "KovZ917AYe5",
+       "url": "https://www.ticketmaster.com/channel-24-tickets-sacramento/venue/230140",
+       "locale": "en-us",
+       "postalCode": "95816",
+       "city": {
+        "name": "Sacramento"
+       },
+       "state": {
+        "name": "California",
+        "stateCode": "CA"
+       },
+       "country": {
+        "name": "United States Of America",
+        "countryCode": "US"
+       },
+       "address": {
+        "line1": "1800 24th St"
+       },
+       "location": {
+        "longitude": "-121.47881890",
+        "latitude": "38.56620977"
+       },
+       "social": {
+        "twitter": {
+         "handle": "@channel24sac"
+        }
+       }
+      }
+     ]
+    }
+   },
+   {
+    "name": "Working Out With Modi",
+    "type": "event",
+    "id": "G5vYZ_aSRBRni",
+    "url": "https://www.ticketmaster.com/working-out-with-modi-sacramento-california-12-07-2026/event/1C00649CEFEAFAAC",
+    "images": [
+     {
+      "ratio": "3_2",
+      "url": "https://s1.ticketm.net/dam/a/af6/2053bbac-4b16-4361-a239-625edb046af6_RETINA_PORTRAIT_3_2.jpg",
+      "width": 640,
+      "height": 427,
+      "fallback": false
+     },
+     {
+      "ratio": "16_9",
+      "url": "https://s1.ticketm.net/dam/a/af6/2053bbac-4b16-4361-a239-625edb046af6_RETINA_LANDSCAPE_16_9.jpg",
+      "width": 1136,
+      "height": 639,
+      "fallback": false
+     },
+     {
+      "ratio": "16_9",
+      "url": "https://s1.ticketm.net/dam/a/af6/2053bbac-4b16-4361-a239-625edb046af6_TABLET_LANDSCAPE_LARGE_16_9.jpg",
+      "width": 2048,
+      "height": 1152,
+      "fallback": false
+     }
+    ],
+    "dates": {
+     "start": {
+      "localDate": "2026-12-07",
+      "localTime": "19:00:00",
+      "dateTime": "2026-12-08T03:00:00Z",
+      "dateTBD": false,
+      "dateTBA": false,
+      "timeTBA": false,
+      "noSpecificTime": false
+     },
+     "initialStartDate": {
+      "localDate": "2026-07-29",
+      "localTime": "19:00:00",
+      "dateTime": "2026-07-30T02:00:00Z"
+     },
+     "timezone": "America/Los_Angeles",
+     "status": {
+      "code": "rescheduled"
+     },
+     "spanMultipleDays": false
+    },
+    "classifications": [
+     {
+      "primary": true,
+      "segment": {
+       "id": "KZFzniwnSyZfZ7v7na",
+       "name": "Arts & Theatre"
+      },
+      "genre": {
+       "id": "KnvZfZ7vAe1",
+       "name": "Comedy"
+      },
+      "subGenre": {
+       "id": "KZazBEonSMnZfZ7vF17",
+       "name": "Comedy"
+      },
+      "type": {
+       "id": "KZAyXgnZfZ7v7nI",
+       "name": "Undefined"
+      },
+      "subType": {
+       "id": "KZFzBErXgnZfZ7v7lJ",
+       "name": "Undefined"
+      },
+      "family": false
+     }
+    ],
+    "info": "This is an 18+ show. There is a two beverage minimum per person. NO RE-ENTRY. Tickets purchased from unofficial third-party outlets cannot be verified by our box office. If you buy your tickets on a third-party site, we are not liable for any scan issues you may have. If you have an issue with a third-party ticket purchase, you must contact the third-party outlet directly. The official ticketing site is punchlinesac.com/shows If you have any questions or concerns regarding accessibility, please email our box office at PunchLineSactoBoxOffice@livenation.com.",
+    "pleaseNote": "This is an 18+ show. There is a two beverage minimum per person. NO RE-ENTRY. Tickets purchased from unofficial third-party outlets cannot be verified by our box office. If you buy your tickets on a third-party site, we are not liable for any scan issues you may have. If you have an issue with a third-party ticket purchase, you must contact the third-party outlet directly. The official ticketing site is punchlinesac.com/shows If you have any questions or concerns regarding accessibility, please email our box office at PunchLineSactoBoxOffice@livenation.com.",
+    "nameOrigin": "custom",
+    "ticketTextLines": {
+     "en-us": {
+      "line6": " MON DEC 07 2026 7:00 PM  ",
+      "line5": "  DOORS OPEN AT 6:00 PM   ",
+      "line4": " PUNCH LINE * SACRAMENTO  ",
+      "line3": " 2100 ARDEN WAY-2ND LEVEL ",
+      "line2": "  Working Out With Modi   ",
+      "line1": "18+/ID/2 BEVERAGE MINIMUM "
+     }
+    },
+    "_embedded": {
+     "venues": [
+      {
+       "name": "Punch Line Comedy Club - Sacramento",
+       "type": "venue",
+       "id": "KovZpZAEkFIA",
+       "url": "https://www.ticketmaster.com/punch-line-comedy-club-sacramento-tickets-sacramento/venue/229428",
+       "locale": "en-us",
+       "postalCode": "95825",
+       "city": {
+        "name": "Sacramento"
+       },
+       "state": {
+        "name": "California",
+        "stateCode": "CA"
+       },
+       "country": {
+        "name": "United States Of America",
+        "countryCode": "US"
+       },
+       "address": {
+        "line1": "2100 Arden Way"
+       },
+       "location": {
+        "longitude": "-121.41743422",
+        "latitude": "38.59510192"
+       },
+       "social": {
+        "twitter": {
+         "handle": "@punchlinesac"
+        }
+       }
+      }
+     ]
+    }
+   },
+   {
+    "name": "The James Hunter Six",
+    "type": "event",
+    "id": "Z7r9jZ1AA7ej6",
+    "url": "https://www.ticketmaster.com/event/Z7r9jZ1AA7ej6",
+    "images": [
+     {
+      "ratio": "16_9",
+      "url": "https://s1.ticketm.net/dam/c/060/c5c08e7a-9912-456c-a060-2758be94e060_105881_TABLET_LANDSCAPE_16_9.jpg",
+      "width": 1024,
+      "height": 576,
+      "fallback": true
+     },
+     {
+      "ratio": "16_9",
+      "url": "https://s1.ticketm.net/dam/c/060/c5c08e7a-9912-456c-a060-2758be94e060_105881_RETINA_LANDSCAPE_16_9.jpg",
+      "width": 1136,
+      "height": 639,
+      "fallback": true
+     },
+     {
+      "ratio": "16_9",
+      "url": "https://s1.ticketm.net/dam/c/060/c5c08e7a-9912-456c-a060-2758be94e060_105881_TABLET_LANDSCAPE_LARGE_16_9.jpg",
+      "width": 2048,
+      "height": 1152,
+      "fallback": true
+     }
+    ],
+    "dates": {
+     "start": {
+      "localDate": "2026-12-07",
+      "localTime": "19:30:00",
+      "dateTime": "2026-12-08T03:30:00Z",
+      "dateTBD": false,
+      "dateTBA": false,
+      "timeTBA": false,
+      "noSpecificTime": false
+     },
+     "status": {
+      "code": "onsale"
+     },
+     "spanMultipleDays": false
+    },
+    "classifications": [
+     {
+      "primary": true,
+      "segment": {
+       "id": "KZFzniwnSyZfZ7v7nJ",
+       "name": "Music"
+      },
+      "genre": {
+       "id": "KnvZfZ7vAvl",
+       "name": "Other"
+      },
+      "subGenre": {
+       "id": "KZazBEonSMnZfZ7vk1I",
+       "name": "Other"
+      },
+      "family": false
+     }
+    ],
+    "nameOrigin": "custom",
+    "_embedded": {
+     "venues": [
+      {
+       "name": "Yoshi's Oakland",
+       "type": "venue",
+       "id": "ZFr9jZdv6A",
+       "locale": "en-us",
+       "postalCode": "94621",
+       "city": {
+        "name": "Oakland"
+       },
+       "state": {
+        "name": "California",
+        "stateCode": "CA"
+       },
+       "country": {
+        "name": "United States Of America",
+        "countryCode": "US"
+       },
+       "address": {
+        "line1": "510 Embarcadero West",
+        "line2": "Oakland, CA"
+       },
+       "location": {
+        "longitude": "-122.206497000",
+        "latitude": "37.737099000"
+       }
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "page": {
+  "size": 5,
+  "totalElements": 5,
+  "totalPages": 1,
+  "number": 0
+ }
+}

@@ -1,0 +1,445 @@
+{
+ "events": [
+  {
+   "event": {
+    "id": 53871091068017,
+    "title": "Autumn Quarter: End-Quarter examinations",
+    "url": null,
+    "updated_at": "2026-12-06T05:03:59-08:00",
+    "created_at": "2026-09-02T15:41:13-07:00",
+    "facebook_id": null,
+    "first_date": "2026-12-07",
+    "last_date": "2026-12-11",
+    "hashtag": null,
+    "urlname": "end-quarter-examinations-3164",
+    "user_id": 41166401831402,
+    "allows_reviews": true,
+    "allows_attendance": true,
+    "location": "",
+    "room_number": null,
+    "location_name": "",
+    "status": "live",
+    "experience": "inperson",
+    "stream_url": null,
+    "created_by": 41166401831402,
+    "updated_by": 41166401831402,
+    "conference_event_id": null,
+    "kind": "standalone",
+    "address": "",
+    "school_id": 36712717626872,
+    "campus_id": null,
+    "recurring": true,
+    "free": false,
+    "private": false,
+    "verified": true,
+    "rejected": false,
+    "sponsored": false,
+    "venue_id": null,
+    "ticket_url": null,
+    "ticket_cost": null,
+    "has_register": false,
+    "description_text": "",
+    "photo_id": null,
+    "speaker_ids": [],
+    "feedback_enabled": true,
+    "feedback_goal_ids": [
+     36157712329674,
+     36157732300761,
+     36157741711873,
+     36157754951232
+    ],
+    "featured_section_ids": [],
+    "detail_views": 163,
+    "featured": false,
+    "publish_status": "published",
+    "geo": {
+     "latitude": null,
+     "longitude": null,
+     "street": null,
+     "city": null,
+     "state": null,
+     "country": null,
+     "zip": null
+    },
+    "filters": {
+     "event_audience": [
+      {
+       "name": "Everyone",
+       "id": 37146718530202
+      }
+     ],
+     "event_subject": [
+      {
+       "name": "Medicine",
+       "id": 37952873742869
+      }
+     ],
+     "event_types": [
+      {
+       "name": "Academic Dates",
+       "id": 39324630417361
+      }
+     ]
+    },
+    "event_instances": [
+     {
+      "event_instance": {
+       "id": 53871091068018,
+       "event_id": 53871091068017,
+       "start": "2026-12-07T00:00:00-08:00",
+       "end": null,
+       "ranking": 0.05,
+       "all_day": true,
+       "num_attending": 0
+      }
+     }
+    ],
+    "localist_url": "https://events.stanford.edu/event/end-quarter-examinations-3164",
+    "localist_ics_url": "https://events.stanford.edu/event/end-quarter-examinations-3164.ics",
+    "photo_url": "https://localist-images.azureedge.net/photos/38511017081751/huge/7b0ef630b5f952971c64fe176deb4cc90b89f01f.jpg",
+    "photo_caption": null
+   }
+  },
+  {
+   "event": {
+    "id": 54056526783252,
+    "title": "Financial Counseling with Fidelity (Main Campus, Huang Bldg, Room B019) (By Appointment Only)",
+    "url": "",
+    "updated_at": "2026-12-06T05:11:34-08:00",
+    "created_at": "2026-09-23T14:42:49-07:00",
+    "facebook_id": null,
+    "first_date": "2026-12-07",
+    "last_date": "2026-12-07",
+    "hashtag": "",
+    "urlname": "copy-of-financial-counseling-with-fidelity-main-campus-huang-bldg-room-b019-by-appointment-only-9285",
+    "user_id": 38989324505749,
+    "allows_reviews": false,
+    "allows_attendance": false,
+    "location": "",
+    "room_number": "B019",
+    "location_name": "Jen-Hsun Huang Building (School of Engineering)",
+    "status": "live",
+    "experience": "hybrid",
+    "stream_url": "https://www.fidelity.com/schedule",
+    "created_by": 38989324505749,
+    "updated_by": 38989324505749,
+    "conference_event_id": null,
+    "kind": "standalone",
+    "address": "475 Via Ortega, Stanford, CA 94305",
+    "school_id": 36712717626872,
+    "campus_id": null,
+    "recurring": false,
+    "free": false,
+    "private": false,
+    "verified": true,
+    "rejected": false,
+    "sponsored": false,
+    "venue_id": 37946734823925,
+    "ticket_url": "",
+    "ticket_cost": "",
+    "has_register": false,
+    "description_text": "Did you know that advisors from Fidelity Investments and TIAA provide free individual financial counseling on campus at your convenience? They can off",
+    "photo_id": 54056526762767,
+    "speaker_ids": [],
+    "feedback_enabled": false,
+    "feedback_goal_ids": [],
+    "featured_section_ids": [],
+    "detail_views": 5978,
+    "featured": false,
+    "publish_status": "published",
+    "geo": {
+     "latitude": "37.427784",
+     "longitude": "-122.174323",
+     "street": "475 Via Ortega",
+     "city": "Stanford",
+     "state": "CA",
+     "country": "US",
+     "zip": "94305"
+    },
+    "filters": {
+     "event_audience": [
+      {
+       "name": "Faculty",
+       "id": 37006980810291
+      },
+      {
+       "name": "Staff",
+       "id": 37006980812340
+      },
+      {
+       "name": "Staff - Academic",
+       "id": 37006986480753
+      },
+      {
+       "name": "Staff - Managers",
+       "id": 38396835046441
+      }
+     ],
+     "event_subject": [
+      {
+       "name": "Working at Stanford",
+       "id": 38448283385146
+      }
+     ],
+     "event_types": [
+      {
+       "name": "Other",
+       "id": 38406833071942
+      }
+     ]
+    },
+    "event_instances": [
+     {
+      "event_instance": {
+       "id": 54056529560389,
+       "event_id": 54056526783252,
+       "start": "2026-12-07T08:00:00-08:00",
+       "end": "2026-12-07T17:00:00-08:00",
+       "ranking": 0.21,
+       "all_day": false,
+       "num_attending": 0
+      }
+     }
+    ],
+    "localist_url": "https://events.stanford.edu/event/copy-of-financial-counseling-with-fidelity-main-campus-huang-bldg-room-b019-by-appointment-only-9285",
+    "localist_ics_url": "https://events.stanford.edu/event/copy-of-financial-counseling-with-fidelity-main-campus-huang-bldg-room-b019-by-appointment-only-9285.ics",
+    "photo_url": "https://localist-images.azureedge.net/photos/54056526762767/huge/ed3d7be0981f4ac87a025175c6b4b0982440a53a.jpg",
+    "photo_caption": null,
+    "venue_url": "https://events.stanford.edu/school_of_engineering"
+   }
+  },
+  {
+   "event": {
+    "id": 54543452549421,
+    "title": "The Poetic and the Photographic: A Conversation between Jason Francisco and Alexander Nemerov",
+    "url": null,
+    "updated_at": "2026-12-06T05:35:39-08:00",
+    "created_at": "2026-11-17T14:35:03-08:00",
+    "facebook_id": null,
+    "first_date": "2026-12-07",
+    "last_date": "2026-12-07",
+    "hashtag": null,
+    "urlname": "the-poetic-and-the-photographic-a-conversation-between-jason-francisco-and-alexander-nemerov",
+    "user_id": 39988910963266,
+    "allows_reviews": true,
+    "allows_attendance": true,
+    "location": "",
+    "room_number": "Oshman Hall",
+    "location_name": "McMurtry Building",
+    "status": "live",
+    "experience": "inperson",
+    "stream_url": null,
+    "created_by": 39988910963266,
+    "updated_by": 54676651658971,
+    "conference_event_id": null,
+    "kind": "standalone",
+    "address": "355 Roth Way, Stanford, CA 94305",
+    "school_id": 36712717626872,
+    "campus_id": null,
+    "recurring": false,
+    "free": false,
+    "private": false,
+    "verified": true,
+    "rejected": false,
+    "sponsored": false,
+    "venue_id": 37946735920714,
+    "ticket_url": null,
+    "ticket_cost": null,
+    "has_register": false,
+    "description_text": "Join photographer Jason Francisco and art historian Alexander Nemerov as they discuss their new publication, Autobiography of an Unknown American, a b",
+    "photo_id": 54551813341278,
+    "speaker_ids": [],
+    "feedback_enabled": true,
+    "feedback_goal_ids": [
+     36157712329674,
+     36157732300761,
+     36157741711873,
+     36157754951232
+    ],
+    "featured_section_ids": [],
+    "detail_views": 359,
+    "featured": false,
+    "publish_status": "published",
+    "geo": {
+     "latitude": "37.432546",
+     "longitude": "-122.171856",
+     "street": "355 Roth Way",
+     "city": "Palo Alto",
+     "state": "CA",
+     "country": "US",
+     "zip": "94304"
+    },
+    "filters": {
+     "event_audience": [
+      {
+       "name": "Students",
+       "id": 37006980803119
+      },
+      {
+       "name": "Students - Undergraduates",
+       "id": 37006980805168
+      },
+      {
+       "name": "Students - Graduates",
+       "id": 37006980807217
+      },
+      {
+       "name": "Postdocs",
+       "id": 37006980808242
+      },
+      {
+       "name": "Faculty",
+       "id": 37006980810291
+      },
+      {
+       "name": "Staff",
+       "id": 37006980812340
+      },
+      {
+       "name": "General Public",
+       "id": 37006980816438
+      },
+      {
+       "name": "Everyone",
+       "id": 37146718530202
+      },
+      {
+       "name": "Alumni",
+       "id": 38406469627859
+      }
+     ],
+     "event_subject": [
+      {
+       "name": "Arts/Media",
+       "id": 37093209005248
+      }
+     ],
+     "event_types": [
+      {
+       "name": "Lecture/Presentation/Talk",
+       "id": 37952570034524
+      }
+     ]
+    },
+    "event_instances": [
+     {
+      "event_instance": {
+       "id": 54543452550446,
+       "event_id": 54543452549421,
+       "start": "2026-12-07T17:30:00-08:00",
+       "end": "2026-12-07T19:00:00-08:00",
+       "ranking": 0.37,
+       "all_day": false,
+       "num_attending": 1
+      }
+     }
+    ],
+    "localist_url": "https://events.stanford.edu/event/the-poetic-and-the-photographic-a-conversation-between-jason-francisco-and-alexander-nemerov",
+    "localist_ics_url": "https://events.stanford.edu/event/the-poetic-and-the-photographic-a-conversation-between-jason-francisco-and-alexander-nemerov.ics",
+    "photo_url": "https://localist-images.azureedge.net/photos/54551813341278/huge/d78639f043102fac6c3b4b49e7e67ff011d799b1.jpg",
+    "photo_caption": null,
+    "venue_url": "https://events.stanford.edu/mcmurtry_building"
+   }
+  },
+  {
+   "event": {
+    "id": 53859567268513,
+    "title": "  AI + Health 2026",
+    "url": "https://medhub.stanford.edu/event/aihealth2026/summary",
+    "updated_at": "2026-12-06T05:03:22-08:00",
+    "created_at": "2026-09-01T08:25:36-07:00",
+    "facebook_id": null,
+    "first_date": "2026-12-08",
+    "last_date": "2026-12-09",
+    "hashtag": null,
+    "urlname": "ai-health-2026",
+    "user_id": 50515278194695,
+    "allows_reviews": true,
+    "allows_attendance": true,
+    "location": "",
+    "room_number": null,
+    "location_name": "",
+    "status": "live",
+    "experience": "virtual",
+    "stream_url": null,
+    "created_by": 50515278194695,
+    "updated_by": 50515278194695,
+    "conference_event_id": null,
+    "kind": "standalone",
+    "address": "",
+    "school_id": 36712717626872,
+    "campus_id": null,
+    "recurring": false,
+    "free": false,
+    "private": false,
+    "verified": true,
+    "rejected": false,
+    "sponsored": false,
+    "venue_id": null,
+    "ticket_url": "https://medhub.stanford.edu/event/aihealth2026/summary",
+    "ticket_cost": "$50-550",
+    "has_register": false,
+    "description_text": "Overview\nStanford University\u2019s 6th annual AI+HEALTH online conference brings together leading experts from academia, industry, government, and clinica",
+    "photo_id": 53859598541618,
+    "speaker_ids": [],
+    "feedback_enabled": true,
+    "feedback_goal_ids": [
+     36157712329674,
+     36157732300761,
+     36157741711873,
+     36157754951232
+    ],
+    "featured_section_ids": [],
+    "detail_views": 1034,
+    "featured": false,
+    "publish_status": "published",
+    "geo": {
+     "latitude": null,
+     "longitude": null,
+     "street": null,
+     "city": null,
+     "state": null,
+     "country": null,
+     "zip": null
+    },
+    "filters": {
+     "event_audience": [
+      {
+       "name": "Everyone",
+       "id": 37146718530202
+      }
+     ],
+     "event_subject": [
+      {
+       "name": "Medicine",
+       "id": 37952873742869
+      }
+     ],
+     "event_types": [
+      {
+       "name": "Conference/Symposium",
+       "id": 37952570027353
+      }
+     ]
+    },
+    "event_instances": [
+     {
+      "event_instance": {
+       "id": 53859567268514,
+       "event_id": 53859567268513,
+       "start": "2026-12-08T00:00:00-08:00",
+       "end": null,
+       "ranking": 0.2,
+       "all_day": true,
+       "num_attending": 0
+      }
+     }
+    ],
+    "localist_url": "https://events.stanford.edu/event/ai-health-2026",
+    "localist_ics_url": "https://events.stanford.edu/event/ai-health-2026.ics",
+    "photo_url": "https://localist-images.azureedge.net/photos/53859598541618/huge/f25acc67a50387d1b61adcf7445efaf2449a8e19.jpg",
+    "photo_caption": null
+   }
+  }
+ ]
+}
