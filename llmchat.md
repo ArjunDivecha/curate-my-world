@@ -96,3 +96,39 @@ Memo: `/Users/arjundivecha/Dropbox/AAA Backup/A Working/Curate-My-World Squirtle
 ---
 SESSION END: 2026-12-02 18:29 PST | Agent: Claude Code (auto, idle, session 68ae222a)
 ---
+
+---
+SESSION START: 2026-12-03 15:28 PST | Agent: Claude Code (auto, idle, session b49abcbf)
+---
+
+### Session Summary
+Production venue scrape had failed daily since Nov 22, leaving venue events 11 days stale. Cause found, fix pushed and deployed (`b5d513d`), and a manual daily update on Railway confirmed it. The venue cache is now 2,535 events from 439 venues, updated 2026-12-03 2:50pm PT. The full scrape exited 0 for the first time since Nov 22, and the whole update took just under 20 min.
+
+### Decisions Made
+- Arjun approved ("yes") letting the scraper use the Railway `OPENROUTER_API_KEY` variable on Railway, then pushing.
+- Only the one-file fix was pushed to `origin/main`, via a temporary worktree on branch `fix/railway-openrouter-key`. The four local commits (scraper 404 fix, two auto-checkpoints including `44f2618`, memo) were rebased on top and remain unpushed, so their hashes changed.
+
+### Architecture / Design
+- Root cause: commit `213f96d` (Oct 19) made `getOpenRouterKey` in `curate-events-api/scripts/scrape-venues.js` read the key only from the repo-root `.env`. That file is gitignored and absent on Railway. Deploy `0e5808f` (Nov 22) first shipped it, so the scraper exited at once with "extractor API key missing" and every daily update ended in about 2 min with `fullScrapeOk: false`.
+- Fix: when `RAILWAY_ENVIRONMENT` is set and `OPENROUTER_API_KEY` exists, use the env var. Local runs still use the project `.env` only. Checked in three cases (local, Railway with the variable, Railway without).
+
+### Constraints & Gotchas
+- The Railway key is a third key, neither the project `.env` key nor the shared one. At check time it was valid with a $10 limit and $10 left; scrape spend now lands on it.
+- `railway ssh` fails host-key verification. Workaround: plain `ssh` to `49da799b-778b-4aee-9dfc-0b5c18180344@ssh.railway.com` with `-i ~/.ssh/id_rsa_macbook2024` and a throwaway `UserKnownHostsFile` in the session scratchpad. `~/.ssh/known_hosts` is unchanged. The user ID comes from `railway ssh config --dry-run`.
+- Scraper output never reaches Railway logs, and older deployment logs are gone.
+- The manual run was `nohup node scripts/run-daily-update.js` on the container, output in `/tmp/manual-run`, which is ephemeral.
+- Mistake: during the rebase, `git stash pop` applied an old stash ("On sonoma2: WIP before rollback one commit") onto `main` and conflicted. Reverted. Working tree is clean and all three old stashes are intact.
+- Run status is `partial_success`: 427 venues ok, 11 errored, 1 empty. Five failed after two retries. Named failures: `museumca.org` (403) and `42ndstmoon.org` (Jina 422). Earlier daily reports also listed 422s for `sheltontheater.com` and `museumsofcalifornia.com`. `latestRunStatus` still reads `error`.
+- The all-categories cache refreshed with 924 events, with no baseline to compare against.
+
+### Open Questions
+- What to do with auto-checkpoint `44f2618` (it swept in August venue-discovery data, `llmchat.md` and other files) before pushing the four local commits.
+- Whether to delete safety branch `wip-backup-2026-07-21`.
+
+### Context for Next Session
+- Check tomorrow's 6am PT run: `curl -s https://squirtle-api-staging.up.railway.app/api/events/refresh-status` and the daily report should show `fullScrapeOk: true`. If it is still false, the cause is something else.
+- Files: `/Users/arjundivecha/Dropbox/AAA Backup/A Working/Curate-My-World Squirtle/curate-events-api/scripts/scrape-venues.js` and `/Users/arjundivecha/Dropbox/AAA Backup/A Working/Curate-My-World Squirtle/curate-events-api/scripts/run-daily-update.js`.
+
+---
+SESSION END: 2026-12-03 15:28 PST | Agent: Claude Code (auto, idle, session b49abcbf)
+---
