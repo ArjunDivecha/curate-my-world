@@ -198,20 +198,31 @@ export async function fetchEvents({ from, to, ctx }) {
     const { phrase, city } = queries[i];
     const q = `${phrase} in ${city}`;
     const sourceUrl = `https://serpapi.com/search.json?engine=google_events&q=${encodeURIComponent(q)}&hl=en&gl=us`;
-    let raw;
-    try {
-      raw = await fetchJson(`${sourceUrl}&api_key=${encodeURIComponent(key)}`, { timeoutMs: 60000, retries: 0 });
-    } catch (err) {
-      if (err.status === 401) throw new Error('google_events: SerpApi rejected the key (401)');
-      if (err.status === 429) { stopped = 'HTTP 429 from SerpApi'; break; }
-      stats.failures++; stats.notes.push(`search failed (${q}): ${String(err.message).slice(0, 160)}`);
-      continue;
+    // A "no results" answer is free and sometimes wrong (measured: the same queries return events on another
+    // attempt), so retry it once after a pause. A retry that returns results is charged and counted like any search;
+    // a retry that is empty again is free and not counted against the budget.
+    let raw; let skip = false;
+    for (let attempt = 0; attempt < 2; attempt++) {
+      if (attempt === 1) { stats.retries = (stats.retries || 0) + 1; await sleep(gap); }
+      try {
+        raw = await fetchJson(`${sourceUrl}&api_key=${encodeURIComponent(key)}`, { timeoutMs: 60000, retries: 0 });
+      } catch (err) {
+        if (err.status === 401) throw new Error('google_events: SerpApi rejected the key (401)');
+        if (err.status === 429) { stopped = 'HTTP 429 from SerpApi'; skip = true; break; }
+        stats.failures++; stats.notes.push(`search failed (${q}): ${String(err.message).slice(0, 160)}`); skip = true; break;
+      }
+      if (raw?.error) {
+        if (/hasn't returned any results/i.test(raw.error)) {
+          if (attempt === 0) continue;
+          stats.noResults++; skip = true; break; // empty twice: free, not an error
+        }
+        stats.failures++; stats.notes.push(`search error (${q}): ${String(raw.error).slice(0, 160)}`); skip = true; break;
+      }
+      if (attempt === 1) stats.retryRecovered = (stats.retryRecovered || 0) + 1;
+      break;
     }
-    if (raw?.error) {
-      if (/hasn't returned any results/i.test(raw.error)) { stats.noResults++; continue; } // not charged, not an error
-      stats.failures++; stats.notes.push(`search error (${q}): ${String(raw.error).slice(0, 160)}`);
-      continue;
-    }
+    if (stopped) break;
+    if (skip) continue;
     stats.searches++; stats.requests++;
     state = { ...state, searches: state.searches + 1 };
     if (accountLeft != null) accountLeft--;
