@@ -28,8 +28,9 @@ import * as config from '../config.js';
 
 const LEVELS = new Set(['trusted', 'standard', 'blocked']);
 
-export function loadRegistry(repoRoot) {
-  const file = path.join(repoRoot, config.REGISTRY.file);
+/** @param {string} repoRoot @param {string} [fileOverride] absolute path, for tests and --registry only */
+export function loadRegistry(repoRoot, fileOverride) {
+  const file = fileOverride || path.join(repoRoot, config.REGISTRY.file);
   let raw;
   try { raw = fs.readFileSync(file, 'utf-8'); } catch (e) { throw new Error(`source registry not readable at ${file}: ${e.message}`); }
   let reg;

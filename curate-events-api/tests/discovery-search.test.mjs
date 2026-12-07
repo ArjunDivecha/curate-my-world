@@ -2,7 +2,8 @@
  * tests/discovery-search.test.mjs
  * No-network tests for the discovery search adapters: Google Events date parsing and mapping against
  * saved real SerpApi responses (tests/fixtures/discovery/), the page-extractor checks (evidence,
- * time literals, window filter, ongoing/area drops), query building, and the SerpApi budget guard.
+ * time literals, window filter, ongoing/area drops), query building, the SerpApi budget guard, the weekly
+ * search-sweep decision and window selection, and the registry adapter's loading and past-date URL skip.
  * Run: node --test tests/discovery-search.test.mjs
  */
 import assert from 'node:assert/strict';
@@ -12,8 +13,10 @@ import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import { parseWhen, mapEvent, callAllowed, sweepDue, currentState, queryList } from '../discovery/sources/google_events.js';
 import { validate, timeLiteral, evidenceOk, norm, expand } from '../discovery/extract/pageExtractor.js';
-import { buildQueries } from '../discovery/extract/searchCommon.js';
-import { GOOGLE_EVENTS } from '../discovery/config.js';
+import os from 'node:os';
+import { buildQueries, selectWindows, searchSweepDue, runSearchSource } from '../discovery/extract/searchCommon.js';
+import { loadRegistry, trustedPages, urlDate, isPastDatedUrl, htmlToText } from '../discovery/sources/registry.js';
+import { GOOGLE_EVENTS, SEARCH } from '../discovery/config.js';
 
 const FX = path.join(path.dirname(fileURLToPath(import.meta.url)), 'fixtures/discovery');
 const load = (f) => JSON.parse(fs.readFileSync(path.join(FX, f), 'utf-8')).events_results;
@@ -138,3 +141,89 @@ test('budget guard: monthly cap, account floor, month rollover', () => {
   assert.deepEqual(currentState({ month: '2026-11', searches: 999, lastSweepAt: 'x' }, now), { month: '2026-12', searches: 0, lastSweepAt: 'x' });
 });
 test('query list size matches config (19 phrases x 12 cities)', () => { assert.equal(queryList().length, GOOGLE_EVENTS.phrases.length * GOOGLE_EVENTS.cities.length); });
+
+// ---------- weekly search cadence and window selection ----------
+test('search sweep decision: absent, fresh, stale, forced, unreadable', () => {
+  const now = new Date('2026-12-10T12:00:00Z');
+  assert.equal(searchSweepDue(undefined, SEARCH, now).due, true);
+  assert.equal(searchSweepDue({}, SEARCH, now).due, true);
+  assert.equal(searchSweepDue({ lastSweepAt: '2026-12-08T12:00:00Z' }, SEARCH, now).due, false);
+  assert.equal(searchSweepDue({ lastSweepAt: '2026-12-04T12:00:00Z' }, SEARCH, now).due, true);   // exactly 6 days
+  assert.equal(searchSweepDue({ lastSweepAt: '2026-12-04T12:01:00Z' }, SEARCH, now).due, false);  // just under 6 days
+  assert.equal(searchSweepDue({ lastSweepAt: '2026-12-08T12:00:00Z' }, SEARCH, now, { forceSweep: true }).due, true);
+  assert.equal(searchSweepDue({ lastSweepAt: 'garbage' }, SEARCH, now).due, true);
+});
+test('selectWindows: 14-day run uses two windows, 30-day run four, last clipped to `to`', () => {
+  assert.deepEqual(selectWindows('2026-12-07', '2026-12-20'), [['2026-12-07', '2026-12-13'], ['2026-12-14', '2026-12-20']]);
+  const w30 = selectWindows('2026-12-07', '2027-01-05');
+  assert.equal(w30.length, 4);
+  assert.deepEqual(w30[3], ['2026-12-28', '2027-01-05']);
+  assert.deepEqual(selectWindows('2026-12-07', '2026-12-17'), [['2026-12-07', '2026-12-13'], ['2026-12-14', '2026-12-17']]); // clipped
+  assert.deepEqual(selectWindows('2026-12-07', '2026-12-07'), [['2026-12-07', '2026-12-07']]);
+});
+test('buildQueries: a 14-day run builds queries for two windows only', () => {
+  const qs = buildQueries('2026-12-07', '2026-12-20');
+  assert.equal(qs.length, 12 * 4 * 2);
+  assert.equal(buildQueries('2026-12-07', '2027-01-05').length, 12 * 4 * 4);
+});
+test('runSearchSource: skipped sweep returns saved candidates re-filtered to the window; capped sweep writes no state', async () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'search-'));
+  const saved = [
+    { title: 'A', startLocal: '2026-12-10T00:00:00', sourceUrl: 'https://x.com/a', source: 'exa' },
+    { title: 'B', startLocal: '2027-02-01T00:00:00', sourceUrl: 'https://x.com/b', source: 'exa' },
+  ];
+  fs.writeFileSync(path.join(dir, 'exa_last.json'), JSON.stringify({ sweptAt: 'x', events: saved }));
+  fs.writeFileSync(path.join(dir, 'search_state.json'), JSON.stringify({ exa: { lastSweepAt: new Date().toISOString() } }));
+  const stats = { notes: [] };
+  let called = 0;
+  const out = await runSearchSource({ name: 'exa', from: '2026-12-07', to: '2026-12-20', ctx: { cacheDir: dir }, search: async () => { called++; return { pages: [] }; }, stats });
+  assert.equal(called, 0);
+  assert.deepEqual(out.events.map((e) => e.title), ['A']);
+  assert.match(out.stats.notes[0], /no sweep/);
+  // due but no saved file is a failure, not an empty list
+  fs.writeFileSync(path.join(dir, 'search_state.json'), JSON.stringify({ exa: { lastSweepAt: new Date().toISOString() } }));
+  fs.rmSync(path.join(dir, 'exa_last.json'));
+  await assert.rejects(runSearchSource({ name: 'exa', from: '2026-12-07', to: '2026-12-20', ctx: { cacheDir: dir }, search: async () => ({ pages: [] }), stats: { notes: [] } }), /no saved sweep/);
+  // a capped sweep (forced) runs the searches but leaves state, last and pages files alone
+  fs.rmSync(path.join(dir, 'search_state.json'));
+  const out2 = await runSearchSource({ name: 'exa', from: '2026-12-07', to: '2026-12-20', ctx: { cacheDir: dir, limits: { maxSearches: 2 } }, search: async () => { called++; return { pages: [] }; }, stats: { notes: [] } });
+  assert.equal(called, 2); assert.equal(out2.stats.sweep, 'capped');
+  assert.deepEqual(fs.readdirSync(dir).sort(), []);
+});
+
+// ---------- registry adapter ----------
+test('urlDate / isPastDatedUrl: full dates in the path only', () => {
+  assert.equal(urlDate('https://x.com/2026/11/14/show'), '2026-11-14');
+  assert.equal(urlDate('https://x.com/events/2026-11-14'), '2026-11-14');
+  assert.equal(urlDate('https://www.sfstation.com/music/calendar/12-19-2026'), '2026-12-19');
+  assert.equal(urlDate('https://x.com/calendar/2026-11/'), null);          // month only
+  assert.equal(urlDate('https://x.com/p?date=2026-01-01'), null);          // query string ignored
+  assert.equal(urlDate('https://x.com/e/12026-11-145'), null);             // digits run on
+  assert.equal(urlDate('https://x.com/2026/13/40/'), null);                // not a date
+  assert.equal(isPastDatedUrl('https://x.com/2026/11/14/', '2026-12-07'), true);
+  assert.equal(isPastDatedUrl('https://x.com/events/2026-12-07', '2026-12-07'), false); // today is not past
+  assert.equal(isPastDatedUrl('https://x.com/events/2026-12-19', '2026-12-07'), false);
+  assert.equal(isPastDatedUrl('https://x.com/calendar/', '2026-12-07'), false);
+});
+test('registry loading: trusted only, per-domain page cap, bad urls and duplicates dropped, missing file throws', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'reg-'));
+  const file = path.join(dir, 'registry.json');
+  fs.writeFileSync(file, JSON.stringify({ updatedAt: 'x', domains: {
+    'a.com': { trust: 'trusted', kind: 'x', urls: ['https://a.com/1', 'https://a.com/2', 'https://a.com/3', 'ftp://a.com/no', 'https://a.com/1'], note: '' },
+    'b.com': { trust: 'standard', urls: ['https://b.com/1'] },
+    'c.com': { trust: 'blocked', urls: ['https://c.com/1'] },
+    'd.com': { trust: 'trusted', urls: ['https://d.com/1'] },
+    'e.com': { trust: 'trusted' },
+  } }));
+  const reg = loadRegistry(file);
+  assert.deepEqual(trustedPages(reg, 2).map((p) => p.url), ['https://a.com/1', 'https://a.com/2', 'https://d.com/1']);
+  assert.equal(trustedPages(reg, 12).length, 4);
+  assert.throws(() => loadRegistry(path.join(dir, 'nope.json')), /cannot read registry file/);
+  fs.writeFileSync(file, '{not json'); assert.throws(() => loadRegistry(file), /not valid JSON/);
+  fs.writeFileSync(file, '{"domains": 3}'); assert.throws(() => loadRegistry(file), /no "domains"/);
+});
+test('htmlToText: strips scripts and styles, keeps visible text', () => {
+  const { title, text } = htmlToText('<html><head><title>Cal</title><style>.a{}</style></head><body><script>var x=1</script><h1>Dec 11</h1><p>Jazz   Night at 7:30 pm</p></body></html>');
+  assert.equal(title, 'Cal');
+  assert.match(text, /Jazz Night at 7:30 pm/); assert.doesNotMatch(text, /var x|\.a\{/);
+});
