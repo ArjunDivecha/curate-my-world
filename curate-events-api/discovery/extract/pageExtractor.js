@@ -9,13 +9,15 @@
  * Checks after the model answers (an event failing any is dropped and counted in `stats`):
  *   - evidence: must appear verbatim in the page text (case/punctuation/whitespace-insensitive), >= 12 chars
  *   - dates: only YYYY-MM-DD dates inside [from, to] are kept (an event with none left is dropped)
+ *   - run_through: kept only as a real date on/after the first date; then the event is ONE candidate on its first
+ *     date with description "Runs through YYYY-MM-DD." (a range is never expanded into one event per day)
  *   - bay_area must be true; ongoing must be false
  *   - time is kept only if it literally appears in the page text ("7:30 pm", "19:30", "7pm", "noon" ...)
  *   - event_url is kept only if that link literally appears in the page text
  *
  * Inputs : page text passed in; model calls via discovery/extract/llm.js (OpenRouter)
  * Outputs: cache file per page, atomic write:
- *   <ctx.cacheDir>/pages/<sha256(from|to|text)>.json   (ctx.cacheDir is normally
+ *   <ctx.cacheDir>/pages/<sha256(PROMPT_VERSION|from|to|text)>.json   (ctx.cacheDir is normally
  *   /Users/arjundivecha/Dropbox/AAA Backup/A Working/Curate-My-World Squirtle/data/discovery-cache)
  * A cache hit makes no model call. Failures are never cached; extractPage throws and the caller counts it.
  */
@@ -34,6 +36,17 @@ export const stats = {
 
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+
+/** Bump when the extraction prompt or output shape changes: it is part of the page-cache key, so old entries are not reused. */
+export const PROMPT_VERSION = 'v2-run-through';
+
+/** True for a real calendar date written YYYY-MM-DD. */
+export function realDate(d) {
+  if (!DATE_RE.test(d)) return false;
+  const [y, m, day] = d.split('-').map(Number);
+  const dt = new Date(Date.UTC(y, m - 1, day));
+  return dt.getUTCFullYear() === y && dt.getUTCMonth() === m - 1 && dt.getUTCDate() === day;
+}
 
 /** Normalise for verbatim matching: lower-case, punctuation to spaces, collapsed whitespace. */
 export const norm = (s) => String(s || '').toLowerCase().replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim();
@@ -67,12 +80,12 @@ export function windowText(from, to) {
 
 function systemPrompt(from, to, today) {
   return `You extract events from one web page for an events calendar. Return ONLY JSON:
-{"events":[{"title":str,"venue":str,"city":str,"dates":["YYYY-MM-DD",...],"time":"HH:MM" or null,"event_url":str or null,"bay_area":bool,"ongoing":bool,"evidence":str}]}
+{"events":[{"title":str,"venue":str,"city":str,"dates":["YYYY-MM-DD",...],"run_through":"YYYY-MM-DD" or null,"time":"HH:MM" or null,"event_url":str or null,"bay_area":bool,"ongoing":bool,"evidence":str}]}
 Today is ${today}. The window is ${from} to ${to} inclusive (${windowText(from, to)}).
 Rules:
-- Include only events with at least one occurrence on a date inside the window. "dates" lists only the occurrence dates inside the window.
-- A multi-week theatre run or festival counts if the page shows it running during the window; list the in-window dates the page supports.
-- "time" is the start time the page states for the event, as 24-hour "HH:MM", or null when the page states none. Never guess a time. If there are several showtimes, give the earliest on the first listed date.
+- Include only events with at least one occurrence on a date inside the window. "dates" lists only dates the page explicitly supports as occurrence dates inside the window: a listed performance date, or the date of a single-day event. Never fill in a date the page does not state.
+- A run or festival described only as a range ("Now - December 27", "through Jan 3", "Dec 5-28") with no per-day performance schedule is ONE event: put just its first in-window date in "dates" (today, ${today}, for a run that has already started) and put the run's end date in "run_through" (YYYY-MM-DD). Never list a date for each day of a range. If the page does list the performance dates, list those in "dates" and set "run_through" to null.
+- "time" is the start time the page states for the event, as 24-hour "HH:MM", or null when the page states none. Never guess a time. If several showtimes are listed, give the EARLIEST one for the first date in "dates".
 - "event_url" is the event's own link if the page text shows one, otherwise null. Never invent a link.
 - "ongoing" is true only for open-ended things such as an exhibition simply on view, with no specific happening (opening, talk, performance) in the window.
 - "bay_area" is true only if the venue is in the nine-county San Francisco Bay Area (San Francisco, Alameda, Contra Costa, Marin, Napa, San Mateo, Santa Clara, Solano, Sonoma).
@@ -97,8 +110,11 @@ export function validate(rawEvents, { text, title = '', url = '', from, to }) {
   for (const e of Array.isArray(rawEvents) ? rawEvents.slice(0, EXTRACT.maxEventsPerPage) : []) {
     if (!e || typeof e !== 'object' || !String(e.title || '').trim()) continue;
     if (!evidenceOk(e.evidence, hay)) { drops.evidence++; continue; }
-    const dates = [...new Set((Array.isArray(e.dates) ? e.dates : []).filter((d) => typeof d === 'string' && DATE_RE.test(d) && d >= from && d <= to))].sort().slice(0, 31);
-    if (!dates.length) { drops.date++; continue; }
+    const dates0 = [...new Set((Array.isArray(e.dates) ? e.dates : []).filter((d) => typeof d === 'string' && DATE_RE.test(d) && d >= from && d <= to))].sort().slice(0, 31);
+    if (!dates0.length) { drops.date++; continue; }
+    // run_through must be a real date on or after the first occurrence, else the field is dropped.
+    const rt = typeof e.run_through === 'string' && realDate(e.run_through) && e.run_through >= dates0[0] ? e.run_through : null;
+    const dates = rt ? [dates0[0]] : dates0;   // a range-only run is one event on its first date, never one per day
     if (e.bay_area !== true) { drops.area++; continue; }
     if (e.ongoing !== false) { drops.ongoing++; continue; }
     let time = null;
@@ -107,7 +123,7 @@ export function validate(rawEvents, { text, title = '', url = '', from, to }) {
     }
     events.push({
       title: String(e.title).replace(/\s+/g, ' ').trim(), venue: String(e.venue || '').trim(), city: String(e.city || '').trim(),
-      dates, time, evidence: String(e.evidence).replace(/\s+/g, ' ').trim(), url: checkedUrl(e.event_url, text, url),
+      dates, runThrough: rt, time, evidence: String(e.evidence).replace(/\s+/g, ' ').trim(), url: checkedUrl(e.event_url, text, url),
     });
   }
   return { events, drops };
@@ -127,7 +143,7 @@ export async function extractPage({ url, title, text, from, to, ctx }) {
   const body = String(text || '').slice(0, SEARCH.maxCharsPerPage);
   if (body.length < 80) return [];
   stats.pages++;
-  const key = crypto.createHash('sha256').update(`${from}|${to}|${body}`).digest('hex');
+  const key = crypto.createHash('sha256').update(`${PROMPT_VERSION}|${from}|${to}|${body}`).digest('hex');
   const file = ctx?.cacheDir ? cachePath(ctx, key) : null;
   if (file && fs.existsSync(file)) {
     try {
@@ -159,6 +175,7 @@ export function expand(extracted, { source, sourceUrl }) {
       const c = candidate({
         title: e.title, venue: e.venue, city: e.city, address: e.address, url: e.url || '', sourceUrl, source,
         startLocal: `${d}T${e.time || '00:00'}:00`, timeKnown: Boolean(e.time), categoryHint: null, evidence: e.evidence,
+        description: e.runThrough ? `Runs through ${e.runThrough}.` : '',
       });
       if (c) out.push(c);
     }

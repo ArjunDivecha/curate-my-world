@@ -12,7 +12,7 @@ import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import { parseWhen, mapEvent, callAllowed, sweepDue, currentState, queryList } from '../discovery/sources/google_events.js';
-import { validate, timeLiteral, evidenceOk, norm, expand } from '../discovery/extract/pageExtractor.js';
+import { realDate, validate, timeLiteral, evidenceOk, norm, expand } from '../discovery/extract/pageExtractor.js';
 import os from 'node:os';
 import { buildQueries, selectWindows, searchSweepDue, runSearchSource } from '../discovery/extract/searchCommon.js';
 import { loadRegistry, trustedPages, urlDate, isPastDatedUrl, htmlToText } from '../discovery/sources/registry.js';
@@ -226,4 +226,24 @@ test('htmlToText: strips scripts and styles, keeps visible text', () => {
   const { title, text } = htmlToText('<html><head><title>Cal</title><style>.a{}</style></head><body><script>var x=1</script><h1>Dec 11</h1><p>Jazz   Night at 7:30 pm</p></body></html>');
   assert.equal(title, 'Cal');
   assert.match(text, /Jazz Night at 7:30 pm/); assert.doesNotMatch(text, /var x|\.a\{/);
+});
+
+test('run_through: a range-only run is one candidate on its first date with the note; explicit dates give one per date', () => {
+  const text = `${PAGE} Alice in Wonderland Panto, Presidio Theatre. Now - December 27.`;
+  const run = { title: 'Alice in Wonderland Panto', dates: ['2026-12-08', '2026-12-09', '2026-12-10'], run_through: '2026-12-27', time: null, evidence: 'Alice in Wonderland Panto, Presidio Theatre' };
+  const { events } = validate([ev(run)], { ...base, text });
+  assert.equal(events[0].runThrough, '2026-12-27'); assert.deepEqual(events[0].dates, ['2026-12-08']);
+  const out = expand(events, { source: 'registry', sourceUrl: 'https://x' });
+  assert.equal(out.length, 1); assert.equal(out[0].startLocal, '2026-12-08T00:00:00'); assert.equal(out[0].endLocal, null);
+  assert.match(out[0].description, /^Runs through 2026-12-27\./);
+  // explicit performance dates: one per date, no note
+  const two = validate([ev({ dates: ['2026-12-11', '2026-12-12'], run_through: null })], base).events;
+  const out2 = expand(two, { source: 'registry', sourceUrl: 'https://x' });
+  assert.equal(out2.length, 2); assert.equal(out2[0].description, '');
+  // invalid run_through (not a date, or before the event date) is dropped and the dates are kept
+  for (const bad of ['soon', '2026-02-30', '2026-12-01']) {
+    const r = validate([ev({ dates: ['2026-12-11', '2026-12-12'], run_through: bad })], base).events[0];
+    assert.equal(r.runThrough, null); assert.equal(r.dates.length, 2);
+  }
+  assert.equal(realDate('2026-12-31'), true); assert.equal(realDate('2026-13-01'), false);
 });
