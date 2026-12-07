@@ -111,7 +111,8 @@ def load_keys():
         for line in open(path, errors="ignore"):
             m = re.match(r"\s*(?:export\s+)?([A-Z0-9_]+)\s*=\s*(.+?)\s*$", line)
             if m and m.group(1) not in keys:
-                keys[m.group(1)] = m.group(2).strip().strip('"').strip("'")
+                # drop trailing inline comments ("value #note"), then quotes
+                keys[m.group(1)] = re.sub(r"\s+#.*$", "", m.group(2)).strip().strip('"').strip("'")
     return keys
 
 
