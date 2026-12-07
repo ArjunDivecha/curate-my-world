@@ -100,7 +100,8 @@ def atomic_write(path, text):
 
 def progress(**kw):
     kw["updated"] = dt.datetime.now().isoformat(timespec="seconds")
-    atomic_write(f"{RUN}/progress.json", json.dumps(kw))
+    with LOCK:  # threads share one temp file; serialize the write
+        atomic_write(f"{RUN}/progress.json", json.dumps(kw))
 
 
 def load_keys():
