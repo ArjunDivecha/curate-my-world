@@ -248,3 +248,56 @@ Let the run finish untouched. Post the result and update the preview when it end
 ---
 SESSION END: 2026-12-07 00:51 PST | Agent: Claude Code (auto, idle, session 852a36b8)
 ---
+
+---
+SESSION START: 2026-12-07 01:28 PST | Agent: Claude Code (auto, idle, session 852a36b8)
+---
+
+### Session Summary
+The full discovery run finished, and its output is loaded in a local preview at http://127.0.0.1:8776/. The run found 15,425 event listings for the next 30 days (7,567 distinct titles; a show on several dates counts once per date). The live site has about 816 non-movie listings. A browser check of the preview showed 22,632 events with every category populated. Nothing was deployed, pushed, or changed in production.
+
+Live vs preview by category: Music 400→2,863; Kids 19→1,856; Art 70→1,690; Food 17→1,627; Tech 36→1,076; Theatre 30→1,063; Dance 38→755; Comedy 90→743; Lectures 43→601; LGBTQ 41→519.
+
+Events found only by each source, after merging: Exa 6,653; Parallel 3,677; Google Events 947; DoTheBay 613; Stanford 143; 19hz 109; Ticketmaster 64; Berkeley 35; Foopee 27.
+
+Cost was about $8.45 in total:
+- Exa: $2.45.
+- Parallel: about $1.58, by its price list.
+- Model reading ~5,600 pages: about $4.40.
+- SerpApi: 143 searches used, 773 left this month.
+
+### Constraints & Gotchas
+- Accuracy is spot-checked only. Every search-found event passed the verbatim-quote check. A worker confirmed 2 of 5 against live pages; the other 3 could not be re-verified. An independent accuracy audit is needed before going live.
+- Coverage thins out by week: 7,311 events in week 1 vs 1,663 in week 4, because weeks 3 and 4 share one search query. This is a setting that can be changed.
+- 21% of events have no start time and show as midnight.
+- About 300 likely duplicate pairs survive, e.g. "ZooLights" and "ZooLights at the San Francisco Zoo".
+- Google Events was slow and patchy. 77 of 228 queries returned nothing even after a retry, and 8 failed on network errors. The sweep took 2h24m. Dropping the phrase-and-city pairs that return nothing would cut both.
+- The browser's local cache overflows at this volume. This is the "Cache save failed" path in `src/hooks/useDashboardLogic.ts`. The app still works but won't restore instantly on reload. At 10 s after load the preview showed 0 events; the full data appeared by about 25 s.
+- Search also picks up ordinary multiplex showtimes, which the existing movie feed already covers.
+
+### Decisions Made
+Going live was not done and needs Arjun's go-ahead, because it means:
+- editing `events.js`, which the repo marks as protected;
+- adding a Postgres table and a schedule;
+- setting three new keys on Railway;
+- deploying.
+
+### What To Build Next
+1. Fix the week 3 and 4 coverage.
+2. Merge the duplicate pairs.
+3. Run an independent accuracy check.
+4. Then ask Arjun for the go-live go-ahead.
+
+### Context for Next Session
+Run directory: `/Users/arjundivecha/Dropbox/AAA Backup/A Working/Curate-My-World Squirtle/logs/discovery_run_20261206_222230/`
+- `report.md`
+- `report.json`
+- `events.json`
+- `run.log`
+- `preview/app_preview.png`
+
+The `preview/` subdirectory was created this session. A command in it queried `https://squirtle-api-staging.up.railway.app/api/events/all-categories`; its output was not shown.
+
+---
+SESSION END: 2026-12-07 01:28 PST | Agent: Claude Code (auto, idle, session 852a36b8)
+---
