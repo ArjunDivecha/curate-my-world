@@ -301,3 +301,41 @@ The `preview/` subdirectory was created this session. A command in it queried `h
 ---
 SESSION END: 2026-12-07 01:28 PST | Agent: Claude Code (auto, idle, session 852a36b8)
 ---
+
+---
+SESSION START: 2026-12-07 08:17 PST | Agent: Claude Code (auto, idle, session 852a36b8)
+---
+
+### Session Summary
+Arjun was given a self-critique of the discovery pipeline built in the previous entry. The verdict was that it is not fit to go live as built: it maximizes listing count when the app needs a trustworthy, curated set. The analysis came from a read-only script over `raw/exa.json` and `raw/parallel.json` in the run directory `/Users/arjundivecha/Dropbox/AAA Backup/A Working/Curate-My-World Squirtle/logs/discovery_run_20261206_222230/`; its output was not shown. No files were changed and nothing was deployed.
+
+### Constraints & Gotchas
+Four problems with the current design:
+- **Uncorroborated output.** 10,330 of the 15,425 listings came from a single search provider, read by a model off one page. The verbatim-quote check shows the page said it, not that it is true. Many source pages are automated re-aggregators: stayhappening.com, happeningnext.com, sam.events, sfomo.ai, chancity.ai. The pipeline weights them the same as SF Station, Theatre Bay Area, Dancers' Group and the Bay Area Reporter.
+- **Search used as a nightly feed.** Search-found events came from 922 websites, and the top 200 account for 77% of them. Each night the pipeline pays to rediscover roughly the same few hundred sites, with results that vary run to run. The earlier research agent had recommended search for source discovery only, and that advice was dropped because the bake-off totals looked impressive.
+- **No quality filter.** At least 1,870 listings are routine filler by title alone: farmers' markets, storytimes, happy hours, karaoke, classes. The live site would go from 816 events to about 22,000, and nothing ranks or filters for quality.
+- **No memory.** Each run overwrites the last. There is no first-seen or last-seen date, so events would appear and vanish between days as search results shift.
+
+### Decisions Made
+Nothing was decided. The proposal below awaits Arjun's answer, and the go-live go-ahead is still pending.
+
+### Architecture / Design
+Proposed target design, mostly a rearrangement of existing parts:
+- **Keep as built:** Ticketmaster, the five free feeds and the weekly Google Events sweep. These are structured, repeatable and cheap, and gave about 3,500 listings with no model page-reading.
+- **Search as a source finder:** run Exa and Parallel weekly to propose listing sites, and keep a vetted registry of about 100 to 200 sites, each with a trust level.
+- **Direct fetch:** fetch registry pages on a schedule and read them with the existing page reader. This is repeatable, covers all four weeks evenly, and costs less.
+- **Trust or corroboration gate:** show an event if its source is trusted or two sources confirm it; hold the rest back.
+- **Event store:** keep first-seen and last-seen dates instead of a nightly overwrite.
+- **Routine-listing filter:** drop recurring filler, with the threshold adjustable by category.
+
+The adapters, page reader, categoriser, merger and tests carry over. The registry, trust levels and event store are the new work.
+
+### Open Questions
+- Is the goal everything happening in the Bay Area, or the good things? The current build serves the first. If the answer is the second, the changes above should come before anything goes live.
+
+### Context for Next Session
+The preview at http://127.0.0.1:8776/ still holds the 22,632-event load. The earlier "What To Build Next" list (fix week 3 and 4 coverage, merge duplicates, accuracy audit) is superseded in priority by Arjun's answer to the question above.
+
+---
+SESSION END: 2026-12-07 08:17 PST | Agent: Claude Code (auto, idle, session 852a36b8)
+---

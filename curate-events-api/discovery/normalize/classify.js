@@ -7,11 +7,21 @@
  * (discovery/extract/llm.js chatJson; no model ID here). Model answers are cached per normalised
  * "title|venue" so a repeat run costs nothing.
  *
+ * Routine flag (added 2026-12-07): every event also gets `routine: true|false`, a recurring low-distinctiveness
+ * listing (farmers' market, storytime, happy hour, karaoke, trivia, open mic, bingo, drop-in or weekly classes,
+ * office hours, weekly meetups, daily tours). A conservative title pattern (`routineByPattern`) decides first and
+ * a pattern hit is final (true). Events classified by rule or fully cached keep the pattern answer (or the cached
+ * model answer); only events that go to the model anyway get the model's routine answer. The model answers
+ * {"<id>":{"c":"<category>","r":true|false}}.
+ *
  * Inputs : events (CandidateEvents); ctx = { cacheDir, noLlm, log }.
  * Files  : reads and atomically rewrites (after every batch)
  *          <ctx.cacheDir>/categories.json   (normally /Users/arjundivecha/Dropbox/AAA Backup/A Working/Curate-My-World Squirtle/data/discovery-cache/categories.json)
- * Returns: { events: [event + category], stats } where stats =
- *          { byRule, byCache, byModel, noLlmSkipped, failedBatches, failedEvents, invalidAnswers, batches }.
+ *          format { "<title|venue>": { "c": "<category>", "r": true|false } }; old entries that are a plain
+ *          category string are treated as a miss (and overwritten when the model answers again).
+ * Returns: { events: [event + category + routine], stats } where stats =
+ *          { byRule, byCache, byModel, noLlmSkipped, failedBatches, failedEvents, invalidAnswers, batches,
+ *            routineByPattern, routineByModel, routineByCache, routineTotal }.
  * Fail is fail: events whose batch failed (or whose answer was not a valid category) stay 'other' and are counted.
  * With ctx.noLlm the model step is skipped and undecided events stay 'other'.
  */
@@ -84,6 +94,34 @@ export function ruleCategory(ev) {
   return UNDECIDED;
 }
 
+// ---- routine listings ------------------------------------------------------------------------------
+// Conservative on purpose: "Holiday Market", "Artist Talk", "Workshop with <named artist>" are NOT routine.
+const DAY = '(?:mon|tues|wednes|thurs|fri|satur|sun)day';
+const ROUTINE_PATTERNS = [
+  /\bfarmers?['’]?s?[\s-]+markets?\b/i,
+  /\bstory[\s-]?time\b/i,
+  /\b(?:rhyme|toddler|baby|lap[\s-]?sit)[\s-]time\b/i,
+  /\bhappy hours?\b/i,
+  /\bkaraoke\b/i,
+  /\btrivia\b/i,
+  /\bopen[\s-]mi(?:c|ke)s?\b/i,
+  /\bbingo\b/i,
+  /\bdrop[\s-]?in\b/i,
+  /\boffice hours\b/i,
+  /\btaco tuesday\b/i,
+  new RegExp(`\\bevery ${DAY}\\b`, 'i'),
+  /\b(?:weekly|daily|monthly|bi-?weekly)\s+(?:[a-z']+\s+){0,2}(?:class(?:es)?|sessions?|meet-?ups?|gatherings?|socials?|group|practice|circle|club|jam|tours?|walks?|workshops?)\b/i,
+  /\bdaily tours?\b/i,
+  /\bdocent[\s-]led\b/i,
+  /\b(?:yoga|pilates|zumba|barre|tai chi|qigong|meditation) (?:class|session)s?\b/i,
+  /\bweekly (?:meet-?up|meeting)\b/i,
+];
+/** True when the title matches a routine pattern, else false. (False means "not decided by a pattern".) */
+export function routineByPattern(ev) {
+  const t = typeof ev === 'string' ? ev : String(ev?.title || '');
+  return ROUTINE_PATTERNS.some((re) => re.test(t));
+}
+
 export const cacheKey = (ev) => `${norm(ev.title)}|${norm(ev.venue)}`;
 
 const DEFINITIONS = `Categories:
@@ -102,7 +140,9 @@ lgbtq = explicitly queer events and drag
 other = sports, religious services, anything else`;
 
 const SYSTEM = `You classify Bay Area events into exactly one category each. ${DEFINITIONS}
-You will get lines "id: title @ venue, city (hint)". Merchandise, parking passes, VIP or add-on packages and gift items are never events: answer other. A named musician or band at a music venue is music. Reply with a single JSON object mapping every id to one category name from the list above, nothing else.`;
+You will get lines "id: title @ venue, city (hint)". Merchandise, parking passes, VIP or add-on packages and gift items are never events: answer other. A named musician or band at a music venue is music.
+Also decide "routine" for each. routine = true means a recurring, low-distinctiveness listing that happens every week or every day regardless of the date: farmers' markets, storytimes, happy hours, karaoke, trivia nights, open mics, bingo, drop-in or weekly classes, office hours, standing meetups and support groups, daily or weekly tours, regular dance socials. routine = false for anything one-off or seasonal: a concert, a show, a festival, a holiday market, a film, a lecture, an artist talk, a workshop with a named artist, a gallery opening, a special dinner, a fundraiser. A named touring act is never routine. When unsure, answer false.
+Reply with a single JSON object mapping every id to an object {"c":"<category name from the list above>","r":true|false}, nothing else. Example: {"1":{"c":"music","r":false},"2":{"c":"food","r":true}}`;
 
 function loadCache(file) {
   try { const j = JSON.parse(fs.readFileSync(file, 'utf-8')); return j && typeof j === 'object' ? j : {}; } catch (e) {
@@ -112,7 +152,8 @@ function loadCache(file) {
 }
 
 export async function classify(events, ctx = {}) {
-  const stats = { byRule: 0, byCache: 0, byModel: 0, noLlmSkipped: 0, failedBatches: 0, failedEvents: 0, invalidAnswers: 0, batches: 0 };
+  const stats = { byRule: 0, byCache: 0, byModel: 0, noLlmSkipped: 0, failedBatches: 0, failedEvents: 0, invalidAnswers: 0, batches: 0,
+    routineByPattern: 0, routineByModel: 0, routineByCache: 0, routineTotal: 0 };
   const log = ctx.log || (() => {});
   const out = events.map((ev) => ({ ...ev }));
   const pending = [];   // indices needing the model
@@ -120,18 +161,31 @@ export async function classify(events, ctx = {}) {
   const cacheFile = ctx.cacheDir ? path.join(ctx.cacheDir, 'categories.json') : null;
   const cache = cacheFile ? loadCache(cacheFile) : {};
 
+  const finish = () => {
+    for (const ev of out) if (ev.routine) stats.routineTotal++;
+    return { events: out, stats };
+  };
+
   out.forEach((ev, i) => {
+    const pat = routineByPattern(ev);
+    ev.routine = pat;
+    if (pat) stats.routineByPattern++;
     const r = ruleCategory(ev);
     if (r !== UNDECIDED) { ev.category = r; stats.byRule++; return; }
     const hit = cache[cacheKey(ev)];
-    if (hit && VALID.has(hit)) { ev.category = hit; stats.byCache++; return; }
+    // old-format entries (a plain string) are a miss: the model is asked again for category and routine
+    if (hit && typeof hit === 'object' && VALID.has(hit.c) && typeof hit.r === 'boolean') {
+      ev.category = hit.c; stats.byCache++;
+      if (!pat && hit.r) { ev.routine = true; stats.routineByCache++; }
+      return;
+    }
     pending.push(i);
   });
 
   if (ctx.noLlm) {
     for (const i of pending) out[i].category = 'other';
     stats.noLlmSkipped = pending.length;
-    return { events: out, stats };
+    return finish();
   }
 
   // One model question per distinct title|venue.
@@ -156,18 +210,23 @@ export async function classify(events, ctx = {}) {
       return;
     }
     batch.forEach((k, n) => {
-      const a = String(answers?.[String(n + 1)] ?? '').trim().toLowerCase();
-      if (!VALID.has(a)) {
+      const raw = answers?.[String(n + 1)];
+      const a = String(raw && typeof raw === 'object' ? raw.c ?? '' : '').trim().toLowerCase();
+      const rr = raw && typeof raw === 'object' ? raw.r : undefined;
+      if (!VALID.has(a) || typeof rr !== 'boolean') {
         stats.invalidAnswers += groups.get(k).length;
         for (const i of groups.get(k)) { out[i].category = 'other'; stats.failedEvents++; }
         return;
       }
-      cache[k] = a;
-      for (const i of groups.get(k)) { out[i].category = a; stats.byModel++; }
+      cache[k] = { c: a, r: rr };
+      for (const i of groups.get(k)) {
+        out[i].category = a; stats.byModel++;
+        if (rr && !out[i].routine) { out[i].routine = true; stats.routineByModel++; }
+      }
     });
     if (cacheFile) writeJsonAtomic(cacheFile, cache, 0);
     log(`[classify] batch ${bi + 1}/${batches.length} done`);
   });
 
-  return { events: out, stats };
+  return finish();
 }

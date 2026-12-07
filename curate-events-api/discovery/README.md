@@ -54,6 +54,26 @@ Multi-day runs: emit one CandidateEvent per performance date inside the window (
   externalUrl, ticketUrl, description, imageUrl, price, _foundBy:[sources], _timeKnown }` where
   `startDate` is the same naive Pacific string the existing venue-scraper events use.
 
+## Trust, routine listings and memory (added 2026-12-07)
+The goal is the good events, not every listing. After merging:
+- **Provenance.** Every merged event carries `_foundBy` (sources) and `_domains` (registrable domains of the
+  pages it was read from; structured sources contribute none).
+- **Trust gate** (`normalize/trust.js`). Shown if any contributing source is in `config.TRUSTED_SOURCES`, or any
+  contributing domain is `trusted` in the registry, or it was read from at least
+  `config.REGISTRY.minIndependentDomains` distinct non-blocked domains. Pages on `blocked` domains are ignored
+  as if never read. Everything else is held back, not deleted: `held_back.json` in the run directory, with the reason.
+- **Registry** `<repo>/data/discovery-source-registry.json`:
+  `{ updatedAt, domains: { "<domain>": { trust: 'trusted'|'standard'|'blocked', kind, urls: [evergreen listing URLs], note } } }`.
+  The `registry` source adapter re-reads the `urls` of trusted domains on every run; web search (exa, parallel)
+  runs at most weekly to find new pages and domains, and proposes them in `registry_candidates.json` in the run
+  directory. Nothing is added to the registry automatically; trust is a human (or main-agent) decision.
+- **Routine listings** get `routine: true` from the classifier and are held back (reason `routine`) unless their
+  category is in `config.ROUTINE.showInCategories`.
+- **Multiplex showtimes** (`config.MULTIPLEX_VENUE`, category movies) are dropped; the existing movie feed has them.
+- **Event store** `<repo>/data/discovery-event-store.json`: every shown or held-back event is upserted with
+  `firstSeen` / `lastSeen`. The published list is the store's shown events in the window whose `lastSeen` is within
+  `config.STORE.keepSeenWithinDays`.
+
 ## Rules carried over from the repo
 - Pacific time always (`America/Los_Angeles`); Railway runs UTC.
 - Events with missing or unparseable dates are dropped, never stamped "today".

@@ -1,0 +1,683 @@
+{
+ "updatedAt": "2026-12-07",
+ "about": "Curated listing sites for the discovery pipeline. trust: trusted | standard | blocked. A domain not listed is standard. See curate-events-api/discovery/README.md.",
+ "domains": {
+  "510families.com": {
+   "trust": "trusted",
+   "kind": "aggregator",
+   "urls": [
+    "https://www.510families.com/nutcracker-velveteen-rabbit-and-other-holiday-performances/",
+    "https://www.510families.com/ticket-alert-upcoming-shows-and-special-events/",
+    "https://www.510families.com/golden-gate-park-lights/",
+    "https://www.510families.com/calendar/",
+    "https://www.510families.com/calendar/tilden-stream-train-4/",
+    "https://www.510families.com/fairy-winterland-oakland/",
+    "https://www.510families.com/31-things-kids-december/"
+   ],
+   "note": "East Bay family calendar; 367 events on 16 pages in the 2026-12-06 run, 27% confirmed by a structured source"
+  },
+  "7x7.com": {
+   "trust": "trusted",
+   "kind": "media",
+   "urls": [
+    "https://www.7x7.com/sf-events-11-30-26-2678518737.html"
+   ],
+   "note": "7x7; 40 events on 1 pages in the 2026-12-06 run, 10% confirmed by a structured source"
+  },
+  "americanarenas.com": {
+   "trust": "blocked",
+   "kind": "blocked",
+   "urls": [],
+   "note": "ticket reseller"
+  },
+  "atgtickets.com": {
+   "trust": "trusted",
+   "kind": "venue",
+   "urls": [
+    "https://us.atgtickets.com/whats-on/san-francisco?page=1",
+    "https://us.atgtickets.com/events/elf-the-musical/golden-gate-theatre/"
+   ],
+   "note": "Orpheum, Golden Gate and Curran; 46 events on 5 pages in the 2026-12-06 run, 46% confirmed by a structured source"
+  },
+  "bampfa.org": {
+   "trust": "trusted",
+   "kind": "venue",
+   "urls": [
+    "https://bampfa.org/",
+    "https://bampfa.org/on-view/film-series",
+    "https://bampfa.org/visit/calendar/week/2026-W50"
+   ],
+   "note": "BAMPFA; 42 events on 9 pages in the 2026-12-06 run, 31% confirmed by a structured source"
+  },
+  "bayareakidfun.com": {
+   "trust": "trusted",
+   "kind": "aggregator",
+   "urls": [
+    "https://www.bayareakidfun.com/family-friendly-events-in-the-bay-area"
+   ],
+   "note": "family events; 233 events on 1 pages in the 2026-12-06 run, 13% confirmed by a structured source"
+  },
+  "berkeley.edu": {
+   "trust": "trusted",
+   "kind": "institution",
+   "urls": [],
+   "note": "UC Berkeley; 60 events on 4 pages in the 2026-12-06 run, 73% confirmed by a structured source"
+  },
+  "bibliocommons.com": {
+   "trust": "trusted",
+   "kind": "institution",
+   "urls": [],
+   "note": "public library calendars; 60 events on 18 pages in the 2026-12-06 run, 12% confirmed by a structured source"
+  },
+  "bienchauffeured.com": {
+   "trust": "blocked",
+   "kind": "blocked",
+   "urls": [],
+   "note": "limousine company listing"
+  },
+  "birdbeckett.com": {
+   "trust": "trusted",
+   "kind": "venue",
+   "urls": [
+    "https://birdbeckett.com/events-calendar/list/",
+    "https://birdbeckett.com/events-calendar/",
+    "https://birdbeckett.com/events-calendar/category/live-music/"
+   ],
+   "note": "Bird and Beckett Books; 21 events on 19 pages in the 2026-12-06 run, 52% confirmed by a structured source"
+  },
+  "broadway-explorer.com": {
+   "trust": "blocked",
+   "kind": "blocked",
+   "urls": [],
+   "note": "reseller listing site"
+  },
+  "broadwayworld.com": {
+   "trust": "trusted",
+   "kind": "media",
+   "urls": [
+    "https://www.broadwayworld.com/san-francisco/regionalshows/Musical",
+    "https://www.broadwayworld.com/san-francisco/article/THE-SECRET-GARDEN-A-CHRISTMAS-CAROL-More-Lead-San-Francisco-Bay-Areas-December-2026-Top-Theatre-Shows-20261201",
+    "https://www.broadwayworld.com/san-francisco/regionalshows/",
+    "https://www.broadwayworld.com/san-francisco/regional/AliceFormerly-of-Wonderland",
+    "https://www.broadwayworld.com/san-francisco/regional/bravura-by-circus-bella-4408263",
+    "https://www.broadwayworld.com/san-francisco/article/DISNEYS-FROZEN-More-Lead-San-Francisco-Bay-Areas-2026-Holiday-Theatre-Shows-20261102",
+    "https://www.broadwayworld.com/san-francisco/article/BARCELONA-CLUE-and-More-Set-For-San-Jose-Stage-Companys-44th-Season-20260825",
+    "https://www.broadwayworld.com/san-francisco/regional/Disney-s-Frozen-4400000",
+    "https://www.broadwayworld.com/san-francisco/article/SLEEPING-BEAUTY-and-More-Set-for-New-Ballet-10th-Anniversary-Season-20260604"
+   ],
+   "note": "regional theatre listings; 378 events on 19 pages in the 2026-12-06 run, 20% confirmed by a structured source"
+  },
+  "cinemaclock.com": {
+   "trust": "blocked",
+   "kind": "blocked",
+   "urls": [],
+   "note": "multiplex showtimes"
+  },
+  "cinemtl.com": {
+   "trust": "blocked",
+   "kind": "blocked",
+   "urls": [],
+   "note": "not Bay Area"
+  },
+  "concertfinder.org": {
+   "trust": "blocked",
+   "kind": "blocked",
+   "urls": [],
+   "note": "ticket reseller"
+  },
+  "concertfix.com": {
+   "trust": "blocked",
+   "kind": "blocked",
+   "urls": [],
+   "note": "ticket reseller"
+  },
+  "dancersgroup.org": {
+   "trust": "trusted",
+   "kind": "organizer",
+   "urls": [
+    "https://dancersgroup.org/calendar/list/",
+    "https://dancersgroup.org/calendar/list/page/5/",
+    "https://dancersgroup.org/calendar/category/performance/",
+    "https://dancersgroup.org/calendar/list/page/3/",
+    "https://dancersgroup.org/organizer/smuin-contemporary-ballet-2/",
+    "https://dancersgroup.org/calendar/category/performance/page/4/",
+    "https://dancersgroup.org/calendar/category/performance/page/2"
+   ],
+   "note": "Dancers Group community calendar; 89 events on 52 pages in the 2026-12-06 run, 35% confirmed by a structured source"
+  },
+  "dothebay.com": {
+   "trust": "trusted",
+   "kind": "aggregator",
+   "urls": [],
+   "note": "DoTheBay; 76 events on 7 pages in the 2026-12-06 run, 96% confirmed by a structured source"
+  },
+  "downtownoakland.org": {
+   "trust": "trusted",
+   "kind": "district",
+   "urls": [
+    "https://downtownoakland.org/event-neighborhood/uptown-downtown-oakland/this-week/",
+    "https://downtownoakland.org/event-category/food/",
+    "https://downtownoakland.org/event/holiday-collab-bicerin-alla-menta/"
+   ],
+   "note": "Downtown Oakland; 117 events on 15 pages in the 2026-12-06 run, 10% confirmed by a structured source"
+  },
+  "downtownsausalito.org": {
+   "trust": "trusted",
+   "kind": "district",
+   "urls": [
+    "https://downtownsausalito.org/events/calendar"
+   ],
+   "note": "Downtown Sausalito; 90 events on 1 pages in the 2026-12-06 run, 3% confirmed by a structured source"
+  },
+  "ebar.com": {
+   "trust": "trusted",
+   "kind": "media",
+   "urls": [
+    "https://www.ebar.com/story/172258"
+   ],
+   "note": "Bay Area Reporter; 193 events on 1 pages in the 2026-12-06 run, 20% confirmed by a structured source"
+  },
+  "eventbrite.com": {
+   "trust": "trusted",
+   "kind": "ticketing",
+   "urls": [],
+   "note": "organiser-run event pages; 230 events on 136 pages in the 2026-12-06 run, 34% confirmed by a structured source"
+  },
+  "filoli.org": {
+   "trust": "trusted",
+   "kind": "venue",
+   "urls": [
+    "https://filoli.org/whats-on/events/"
+   ],
+   "note": "Filoli; 67 events on 1 pages in the 2026-12-06 run, 10% confirmed by a structured source"
+  },
+  "foopee.com": {
+   "trust": "trusted",
+   "kind": "aggregator",
+   "urls": [],
+   "note": "The List, punk and indie shows; 173 events on 4 pages in the 2026-12-06 run, 100% confirmed by a structured source"
+  },
+  "funcheap.com": {
+   "trust": "trusted",
+   "kind": "aggregator",
+   "urls": [
+    "https://sf.funcheap.com/city-guide/december-street-fairs-festivals/",
+    "https://sf.funcheap.com/region/east-bay/",
+    "https://sf.funcheap.com/sfs-hellasecret-crazy-funny-asians-friday-night-comedy-showcase-7p-9p-88/",
+    "https://sf.funcheap.com/free-oakland-comedy-saturday-night-secret-speakeasy-7p-9p-shows-118/",
+    "https://sf.funcheap.com/union-squares-chanukah-festival-bill-graham-menorah-day/",
+    "https://sf.funcheap.com/champagne-cabaret-holiday-party-a-wild-naughty-circus-christmas-show-sf/",
+    "https://sf.funcheap.com/event-series/champagne-cabaret-holiday-party/",
+    "https://sf.funcheap.com/5-off-your-fucked-up-relationship-live-in-sf-every-friday-saturday-202/",
+    "https://sf.funcheap.com/category/event/event-types/literature"
+   ],
+   "note": "Funcheap SF; 137 events on 43 pages in the 2026-12-06 run, 20% confirmed by a structured source"
+  },
+  "garysguide.com": {
+   "trust": "trusted",
+   "kind": "aggregator",
+   "urls": [
+    "https://www.garysguide.com/events?region=sf"
+   ],
+   "note": "tech events; 53 events on 1 pages in the 2026-12-06 run, 4% confirmed by a structured source"
+  },
+  "happeningnext.com": {
+   "trust": "blocked",
+   "kind": "blocked",
+   "urls": [],
+   "note": "scraped re-aggregator"
+  },
+  "hirey.ai": {
+   "trust": "blocked",
+   "kind": "blocked",
+   "urls": [],
+   "note": "job site"
+  },
+  "jacklondonoakland.org": {
+   "trust": "trusted",
+   "kind": "district",
+   "urls": [
+    "https://jacklondonoakland.org/events/calendar"
+   ],
+   "note": "Jack London district; 109 events on 3 pages in the 2026-12-06 run, 24% confirmed by a structured source"
+  },
+  "kidsoutandabout.com": {
+   "trust": "trusted",
+   "kind": "aggregator",
+   "urls": [
+    "https://sanjose.kidsoutandabout.com/content/101-ideas-holiday-family-fun-san-jose",
+    "https://sanjose.kidsoutandabout.com/content/sock-skating-tech-interactive-1"
+   ],
+   "note": "family listings; 52 events on 2 pages in the 2026-12-06 run, 10% confirmed by a structured source"
+  },
+  "lawrencehallofscience.org": {
+   "trust": "trusted",
+   "kind": "venue",
+   "urls": [
+    "https://lawrencehallofscience.org/events/winter-weeks-2026/"
+   ],
+   "note": "Lawrence Hall of Science; 51 events on 1 pages in the 2026-12-06 run, 2% confirmed by a structured source"
+  },
+  "libnet.info": {
+   "trust": "trusted",
+   "kind": "institution",
+   "urls": [],
+   "note": "public library calendars; 55 events on 9 pages in the 2026-12-06 run, 7% confirmed by a structured source"
+  },
+  "livenation.com": {
+   "trust": "trusted",
+   "kind": "ticketing",
+   "urls": [
+    "https://www.livenation.com/venue/KovZpZAEkFEA/cobb-s-comedy-club-events",
+    "https://web-b.origin.livenation.com/venue/KovZpZAE6e7A/punch-line-comedy-club-san-francisco-events",
+    "https://www.livenation.com/venue/229425/punch-line-comedy-club-san-francisco-events",
+    "https://www.livenation.com/venue/KovZpZAknA6A/san-jose-improv-events",
+    "https://www.livenation.com/venue/KovZpZAAl7AA/the-independent-events"
+   ],
+   "note": "promoter; 71 events on 8 pages in the 2026-12-06 run, 99% confirmed by a structured source"
+  },
+  "localcityplaces.com": {
+   "trust": "blocked",
+   "kind": "blocked",
+   "urls": [],
+   "note": "directory"
+  },
+  "localwineevents.com": {
+   "trust": "trusted",
+   "kind": "aggregator",
+   "urls": [
+    "https://www.localwineevents.com/wine-tasting-events-and-festivals/near/san-mateo-california/9q9j8snuz4",
+    "https://www.localwineevents.com/wine-tasting-events-and-festivals/near/san-jose-california/9q9k5q8e3g",
+    "https://www.localwineevents.com/wine-tasting-events-and-festivals/near/pleasanton-california/9q9q68cq4e",
+    "https://www.localwineevents.com/wine-tasting-events-and-festivals/near/san-jose-california/9q9k5q8e3g/60",
+    "https://www.localwineevents.com/wine-tasting-events-and-festivals/near/livermore-california/9q9qmk86p8",
+    "https://www.localwineevents.com/wine-tasting-events-and-festivals/near/palo-alto-california/9q9hsqzkph",
+    "https://www.localwineevents.com/wine-tasting-events-and-festivals/near/san-jose-california/9q9k5q8e3f",
+    "https://www.localwineevents.com/wine-tasting-events-and-festivals/near/san-jose-california/9q9k5q8e3g/15",
+    "https://www.localwineevents.com/worldwide-wine-tasting-events-and-festivals/december/2026"
+   ],
+   "note": "wine and food events; 76 events on 11 pages in the 2026-12-06 run, 7% confirmed by a structured source"
+  },
+  "ludus.com": {
+   "trust": "trusted",
+   "kind": "ticketing",
+   "urls": [],
+   "note": "community theatre box offices; 48 events on 4 pages in the 2026-12-06 run, 0% confirmed by a structured source"
+  },
+  "luma.com": {
+   "trust": "trusted",
+   "kind": "ticketing",
+   "urls": [],
+   "note": "organiser-run event pages; 50 events on 30 pages in the 2026-12-06 run, 6% confirmed by a structured source"
+  },
+  "marincountrymart.com": {
+   "trust": "trusted",
+   "kind": "venue",
+   "urls": [
+    "https://marincountrymart.com/events"
+   ],
+   "note": "Marin Country Mart; 52 events on 2 pages in the 2026-12-06 run, 0% confirmed by a structured source"
+  },
+  "marinmagazine.com": {
+   "trust": "trusted",
+   "kind": "media",
+   "urls": [
+    "https://marinmagazine.com/calendar/the-best-things-to-do-in-marin-and-the-bay-area-this-december/"
+   ],
+   "note": "Marin Magazine; 60 events on 2 pages in the 2026-12-06 run, 35% confirmed by a structured source"
+  },
+  "marinmommies.com": {
+   "trust": "trusted",
+   "kind": "aggregator",
+   "urls": [
+    "https://www.marinmommies.com/hit-ice-holiday-ice-skating-bay-area",
+    "https://www.marinmommies.com/calendar",
+    "https://www.marinmommies.com/holiday-light-experiences-san-francisco-bay-area",
+    "https://www.marinmommies.com/25-free-things-do-kids-marin-and-bay-area-december",
+    "https://www.marinmommies.com/festive-holiday-teas-family-marin-and-san-francisco",
+    "https://www.marinmommies.com/nutcracker-performances-bay-area",
+    "https://www.marinmommies.com/indoor-holiday-fun-kids-marin-and-bay-area",
+    "https://www.marinmommies.com/holiday-festivals-parades-bay-area",
+    "https://www.marinmommies.com/sonoma-and-napa-wine-country-family-holiday-fun",
+    "https://www.marinmommies.com/glowfari-lantern-festival-lights-oakland-zoo",
+    "https://www.marinmommies.com/magical-holiday-concerts-grace-cathedral-san-francisco"
+   ],
+   "note": "Marin family calendar; 616 events on 16 pages in the 2026-12-06 run, 12% confirmed by a structured source"
+  },
+  "marketlister.com": {
+   "trust": "blocked",
+   "kind": "blocked",
+   "urls": [],
+   "note": "vendor market directory"
+  },
+  "meetstevens.ai": {
+   "trust": "blocked",
+   "kind": "blocked",
+   "urls": [],
+   "note": "no editorial basis"
+  },
+  "meetup.com": {
+   "trust": "trusted",
+   "kind": "ticketing",
+   "urls": [],
+   "note": "organiser-run group pages; 75 events on 39 pages in the 2026-12-06 run, 16% confirmed by a structured source"
+  },
+  "mommypoppins.com": {
+   "trust": "trusted",
+   "kind": "aggregator",
+   "urls": [
+    "https://mommypoppins.com/san-francisco-bay-area-kids/event/events/union-square-holiday-ice-rink",
+    "https://mommypoppins.com/san-francisco-bay-area-kids/event/events/christmas-in-the-park-at-plaza-de-cesar-chavez",
+    "https://mommypoppins.com/san-francisco-bay-area-kids/event/events/lightscape-at-san-francisco-botanical-garden",
+    "https://mommypoppins.com/san-francisco-bay-area-kids/event/events/telescope-viewing-at-chabot-space-and-science-center"
+   ],
+   "note": "family listings; 90 events on 6 pages in the 2026-12-06 run, 3% confirmed by a structured source"
+  },
+  "movieandchill.com": {
+   "trust": "blocked",
+   "kind": "blocked",
+   "urls": [],
+   "note": "multiplex showtimes"
+  },
+  "napavalley.com": {
+   "trust": "trusted",
+   "kind": "tourism",
+   "urls": [
+    "https://www.napavalley.com/events/category/wine/",
+    "https://www.napavalley.com/events/category/food-wine/",
+    "https://www.napavalley.com/events/category/food/",
+    "https://www.napavalley.com/event/holiday-tastings-at-clif-family",
+    "https://www.napavalley.com/events",
+    "https://www.napavalley.com/event/napa-valley-wine-trolleys-annual-holiday-lights-tour/",
+    "https://www.napavalley.com/event/bright-nights-at-cuvaison-estate",
+    "https://www.napavalley.com/event/wined-winter-wine-derland"
+   ],
+   "note": "Visit Napa Valley; 142 events on 13 pages in the 2026-12-06 run, 6% confirmed by a structured source"
+  },
+  "oaklandartmurmur.org": {
+   "trust": "trusted",
+   "kind": "organizer",
+   "urls": [
+    "https://oaklandartmurmur.org/venue/mercury-20-gallery/",
+    "https://oaklandartmurmur.org/event/2026-fm-annual-i-left-my-heart-in-oakland/",
+    "https://oaklandartmurmur.org/events/map/",
+    "https://oaklandartmurmur.org/event/gearbox-gallery-presents-tilt-toward-joy-jenny-hacker-and-maricris-briones-hansen/",
+    "https://oaklandartmurmur.org/events/",
+    "https://oaklandartmurmur.org/events/category/special-event/opening-reception/",
+    "https://oaklandartmurmur.org/events/category/special-event/list/",
+    "https://oaklandartmurmur.org/events/category/special-event/",
+    "https://oaklandartmurmur.org/events/list/?tribe_redirected=1",
+    "https://oaklandartmurmur.org/organizer/mercury-20-gallery/"
+   ],
+   "note": "Oakland Art Murmur; 108 events on 24 pages in the 2026-12-06 run, 1% confirmed by a structured source"
+  },
+  "pacificsun.com": {
+   "trust": "trusted",
+   "kind": "media",
+   "urls": [
+    "https://pacificsun.com/regifting-north-bay-theater-companies-bring-back-the-familiar/",
+    "https://pacificsun.com/marin-holiday-arts/",
+    "https://pacificsun.com/secret-garden-marin-shakespeare-company/"
+   ],
+   "note": "Pacific Sun; 73 events on 3 pages in the 2026-12-06 run, 34% confirmed by a structured source"
+  },
+  "paloaltoonline.com": {
+   "trust": "trusted",
+   "kind": "media",
+   "urls": [],
+   "note": "Palo Alto Weekly; 94 events on 2 pages in the 2026-12-06 run, 6% confirmed by a structured source"
+  },
+  "psychichomily.com": {
+   "trust": "blocked",
+   "kind": "blocked",
+   "urls": [],
+   "note": "no editorial basis"
+  },
+  "ronniesawesomelist.com": {
+   "trust": "trusted",
+   "kind": "aggregator",
+   "urls": [
+    "https://www.ronniesawesomelist.com/nutcracker-1",
+    "https://www.ronniesawesomelist.com/holiday-theater-1",
+    "https://www.ronniesawesomelist.com/blog/holiday-theater",
+    "https://www.ronniesawesomelist.com/holiday-theater-1/smuins-the-christmas-ballet-sanfran"
+   ],
+   "note": "Marin family list; 153 events on 7 pages in the 2026-12-06 run, 41% confirmed by a structured source"
+  },
+  "roxie.com": {
+   "trust": "trusted",
+   "kind": "venue",
+   "urls": [
+    "https://roxie.com/calendar/",
+    "https://roxie.com/",
+    "https://roxie.com/now-playing/",
+    "https://roxie.com/film/bitter-christmas/"
+   ],
+   "note": "Roxie Theater; 83 events on 6 pages in the 2026-12-06 run, 22% confirmed by a structured source"
+  },
+  "san-francisco-theater.com": {
+   "trust": "blocked",
+   "kind": "blocked",
+   "urls": [],
+   "note": "reseller listing site"
+  },
+  "sanfrancisco.theater": {
+   "trust": "blocked",
+   "kind": "blocked",
+   "urls": [],
+   "note": "reseller listing site"
+  },
+  "sanjose.org": {
+   "trust": "trusted",
+   "kind": "tourism",
+   "urls": [
+    "https://www.sanjose.org/events/frostys-christmas-holiday-pop-bar",
+    "https://www.sanjose.org/events/winter-wonderland",
+    "https://www.sanjose.org/events/christmas-park",
+    "https://www.sanjose.org/events/polar-play-days-tech-interactive",
+    "https://www.sanjose.org/events/jingle-jam-holiday-pop-nomikai",
+    "https://www.sanjose.org/holiday",
+    "https://www.sanjose.org/theaters/events/disneys-frozen",
+    "https://www.sanjose.org",
+    "https://www.sanjose.org/theaters/events/san-jose-nutcracker"
+   ],
+   "note": "Visit San Jose; 226 events on 37 pages in the 2026-12-06 run, 25% confirmed by a structured source"
+  },
+  "screenslate.com": {
+   "trust": "trusted",
+   "kind": "aggregator",
+   "urls": [],
+   "note": "repertory film listings; 44 events on 8 pages in the 2026-12-06 run, 23% confirmed by a structured source"
+  },
+  "sfballet.org": {
+   "trust": "trusted",
+   "kind": "organizer",
+   "urls": [
+    "https://www.sfballet.org/press-releases/san-francisco-ballet-announces-principal-casting-and-role-debuts-for-nutcracker-december-4-27/",
+    "https://www.sfballet.org/press-releases/announcing-2027-season",
+    "https://www.sfballet.org/",
+    "https://www.sfballet.org/press-releases/single-tickets-2026-2027-season",
+    "https://www.sfballet.org/productions/nutcracker/nutcracker-wednesday/",
+    "https://www.sfballet.org/productions/nutcracker/nutcracker-thursday/",
+    "https://www.sfballet.org/calendar"
+   ],
+   "note": "San Francisco Ballet; 30 events on 11 pages in the 2026-12-06 run, 37% confirmed by a structured source"
+  },
+  "sfstation.com": {
+   "trust": "trusted",
+   "kind": "aggregator",
+   "urls": [
+    "https://www.sfstation.com/banksy-limitless-e15774636",
+    "https://www.sfstation.com/music/calendar",
+    "https://www.sfstation.com/dear-san-francisco-e15772849",
+    "https://www.sfstation.com/safeway-holiday-ice-rink-in-union-square-e15767020",
+    "https://www.sfstation.com/art-opening/calendar",
+    "https://www.sfstation.com/alice-formerly-of-wonderland-e15774394",
+    "https://www.sfstation.com/theater-performance-arts/calendar/east-bay",
+    "https://www.sfstation.com/art/calendar/san-francisco/soma",
+    "https://www.sfstation.com/photos-with-santa-claus-at-thrive-city-e2289425",
+    "https://www.sfstation.com/sf-ballet-presents-the-nutcracker-e2359719"
+   ],
+   "note": "SF Station, long-running curated listings; 567 events on 89 pages in the 2026-12-06 run, 36% confirmed by a structured source"
+  },
+  "sftravel.com": {
+   "trust": "trusted",
+   "kind": "tourism",
+   "urls": [
+    "https://www.sftravel.com/article/your-guide-to-san-franciscos-performing-arts",
+    "https://www.sftravel.com/article/san-francisco-festivals-events-december",
+    "https://www.sftravel.com/article/pop-holiday-magic-san-francisco",
+    "https://www.sftravel.com/article/your-guide-to-film-festivals-san-francisco"
+   ],
+   "note": "SF Travel; 297 events on 5 pages in the 2026-12-06 run, 14% confirmed by a structured source"
+  },
+  "showtimefinder.com": {
+   "trust": "blocked",
+   "kind": "blocked",
+   "urls": [],
+   "note": "multiplex showtimes"
+  },
+  "showtimes.com": {
+   "trust": "blocked",
+   "kind": "blocked",
+   "urls": [],
+   "note": "multiplex showtimes"
+  },
+  "sjsu.edu": {
+   "trust": "trusted",
+   "kind": "institution",
+   "urls": [
+    "https://events.sjsu.edu/calendar/2",
+    "https://events.sjsu.edu/calendar",
+    "https://events.sjsu.edu/department/king_library/calendar",
+    "https://events.sjsu.edu/event/renewal",
+    "https://events.sjsu.edu/event/this-room-holds-the-world",
+    "https://events.sjsu.edu/home/calendar",
+    "https://events.sjsu.edu/event/open-lab-ai-center"
+   ],
+   "note": "San Jose State; 58 events on 9 pages in the 2026-12-06 run, 0% confirmed by a structured source"
+  },
+  "smuinballet.org": {
+   "trust": "trusted",
+   "kind": "organizer",
+   "urls": [
+    "https://www.smuinballet.org/calendar/",
+    "https://www.smuinballet.org/",
+    "https://www.smuinballet.org/events/christmas-ballet-2026/",
+    "https://www.smuinballet.org/26-27-season-smuin-in-frame"
+   ],
+   "note": "Smuin Ballet; 64 events on 8 pages in the 2026-12-06 run, 2% confirmed by a structured source"
+  },
+  "sonomacounty.com": {
+   "trust": "trusted",
+   "kind": "tourism",
+   "urls": [
+    "https://www.sonomacounty.com/events/",
+    "https://www.sonomacounty.com/events/sippin-santa-2026/",
+    "https://www.sonomacounty.com/events/holiday-house-pop-up/"
+   ],
+   "note": "Sonoma County Tourism; 94 events on 8 pages in the 2026-12-06 run, 9% confirmed by a structured source"
+  },
+  "sonomanews.com": {
+   "trust": "trusted",
+   "kind": "media",
+   "urls": [],
+   "note": "Sonoma Index-Tribune; 43 events on 5 pages in the 2026-12-06 run, 16% confirmed by a structured source"
+  },
+  "stanford.edu": {
+   "trust": "trusted",
+   "kind": "institution",
+   "urls": [],
+   "note": "Stanford; 40 events on 5 pages in the 2026-12-06 run, 65% confirmed by a structured source"
+  },
+  "stayhappening.com": {
+   "trust": "blocked",
+   "kind": "blocked",
+   "urls": [],
+   "note": "scraped re-aggregator"
+  },
+  "theatrebayarea.org": {
+   "trust": "trusted",
+   "kind": "organizer",
+   "urls": [
+    "https://members.theatrebayarea.org/whatsplaying",
+    "https://members.theatrebayarea.org/whatsplaying/Details/a-doll-s-house-2002014?sourceTypeId=Website",
+    "https://members.theatrebayarea.org/whatsplaying/Details/octet-1995630?sourceTypeId=Website",
+    "https://members.theatrebayarea.org/whatsplaying/Details/clue-1926458?sourceTypeId=Website",
+    "https://members.theatrebayarea.org/whatsplaying/Details/a-night-with-janis-joplin-1767132?sourceTypeId=Website",
+    "https://members.theatrebayarea.org/whatsplaying/Details/the-importance-of-being-earnest-2017789?sourceTypeId=Website"
+   ],
+   "note": "Theatre Bay Area member listings; 129 events on 7 pages in the 2026-12-06 run, 5% confirmed by a structured source"
+  },
+  "thetech.org": {
+   "trust": "trusted",
+   "kind": "venue",
+   "urls": [
+    "https://www.thetech.org/explore/upcoming-events/polar-play-days/",
+    "https://www.thetech.org/explore/upcoming-events"
+   ],
+   "note": "The Tech Interactive; 87 events on 3 pages in the 2026-12-06 run, 8% confirmed by a structured source"
+  },
+  "todaytix.com": {
+   "trust": "trusted",
+   "kind": "ticketing",
+   "urls": [
+    "https://www.todaytix.com/sf-bay-area/category/theatre",
+    "https://www.todaytix.com/sf-bay-area/collections/atg-san-francisco",
+    "https://www.todaytix.com/sf-bay-area/category/events",
+    "https://www.todaytix.com/sf-bay-area/shows/46958-the-outsiders",
+    "https://www.todaytix.com/sf-bay-area/shows/47472-rent",
+    "https://www.todaytix.com/sf-bay-area/shows/48187-elf-the-musical"
+   ],
+   "note": "theatre ticketing; 55 events on 9 pages in the 2026-12-06 run, 31% confirmed by a structured source"
+  },
+  "veezi.com": {
+   "trust": "trusted",
+   "kind": "ticketing",
+   "urls": [],
+   "note": "independent cinema box offices; 103 events on 2 pages in the 2026-12-06 run, 32% confirmed by a structured source"
+  },
+  "vendorsmap.com": {
+   "trust": "blocked",
+   "kind": "blocked",
+   "urls": [],
+   "note": "vendor market directory"
+  },
+  "visitmarin.org": {
+   "trust": "trusted",
+   "kind": "tourism",
+   "urls": [
+    "https://www.visitmarin.org/marin-at-a-glance/",
+    "https://www.visitmarin.org/event-calendar/2026/december-2026",
+    "https://www.visitmarin.org/event-calendar/2027/january-2027/holiday-light-spectacular-at-marin-center-through-january",
+    "https://www.visitmarin.org/event-calendar/2026/december-2026/holiday-light-spectacular-at-marin-center-through-january",
+    "https://www.visitmarin.org/collection/holiday-events-in-marin/",
+    "https://www.visitmarin.org/site/assets/ProCache-6de815e1370ba604d661fbcbc1b3/event-calendar/2026/december-2026/index.html",
+    "https://www.visitmarin.org/event-calendar/2026/december-2026/broadway-holiday-at-transcendence-theatre-company-5",
+    "https://www.visitmarin.org/event-calendar/2026/december-2026/broadway-holiday-at-transcendence-theatre-company-4",
+    "https://www.visitmarin.org/event-calendar/2026/december-2026/broadway-holiday-at-transcendence-theatre-company-2",
+    "https://www.visitmarin.org/event-calendar/2026/december-2026/broadway-holiday-at-transcendence-theatre-company-1"
+   ],
+   "note": "Visit Marin; 255 events on 42 pages in the 2026-12-06 run, 10% confirmed by a structured source"
+  },
+  "winterwonderlandsj.com": {
+   "trust": "trusted",
+   "kind": "venue",
+   "urls": [
+    "https://www.winterwonderlandsj.com/",
+    "https://www.winterwonderlandsj.com/smores"
+   ],
+   "note": "Winter Wonderland San Jose; 79 events on 2 pages in the 2026-12-06 run, 4% confirmed by a structured source"
+  },
+  "yerbabuena.org": {
+   "trust": "trusted",
+   "kind": "district",
+   "urls": [
+    "https://yerbabuena.org/events/calendar",
+    "https://yerbabuena.org/do/smuins-the-christmas-ballet-3",
+    "https://yerbabuena.org/do/smuins-the-christmas-ballet-1"
+   ],
+   "note": "Yerba Buena district; 66 events on 4 pages in the 2026-12-06 run, 9% confirmed by a structured source"
+  }
+ }
+}
