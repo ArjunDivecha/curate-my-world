@@ -64,7 +64,8 @@ export function parseBerkeley(items, { from, to, sourceUrl = ROOT }) {
   const events = [];
   const build = ({ e, local }, extra = '') => {
     const allDay = Boolean(e.is_all_day);
-    const price = e.cost ? plain(e.cost) : (/free/i.test(plain(e.custom_admission_information)) ? 'Free' : null);
+    const cost = e.cost ? plain(e.cost) : '';
+    const price = cost ? (/^\d+(\.\d+)?$/.test(cost) ? `$${cost}` : cost) : (/free/i.test(plain(e.custom_admission_information)) ? 'Free' : null);
     return candidate({
       title: decode(e.title), startLocal: allDay ? `${local.slice(0, 10)}T00:00:00` : local, timeKnown: !allDay && !local.endsWith('T00:00:00'),
       endLocal: !allDay && e.date2_iso ? toPacificLocal(e.date2_iso) : null,

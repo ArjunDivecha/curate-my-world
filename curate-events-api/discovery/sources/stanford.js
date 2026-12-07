@@ -45,7 +45,7 @@ export function parseStanford(items, { from, to, sourceUrl = API }) {
     const base = (i, extra = {}) => candidate({
       title: e.title, startLocal: i.all_day ? `${i.local.slice(0, 10)}T00:00:00` : i.local, timeKnown: !i.all_day,
       endLocal: !i.all_day && i.end ? toPacificLocal(i.end) : null,
-      venue: e.location_name || e.location || '', address: e.address || '', city: e.geo?.city || 'Stanford',
+      venue: e.location_name || e.location || '', address: e.address || '', city: 'Stanford',
       url: e.localist_url || '', sourceUrl, source: name, categoryHint: types.join(', ') || null,
       description: e.description_text || '', imageUrl: e.photo_url || null,
       price: e.free ? 'Free' : (e.ticket_cost || null), ...extra,
