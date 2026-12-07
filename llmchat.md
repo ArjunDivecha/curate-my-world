@@ -220,3 +220,31 @@ Once the run finishes:
 ---
 SESSION END: 2026-12-06 23:39 PST | Agent: Claude Code (auto, idle, session 852a36b8)
 ---
+
+---
+SESSION START: 2026-12-07 00:51 PST | Agent: Claude Code (auto, idle, session 852a36b8)
+---
+
+### Session Summary
+Status check on the full discovery run `/Users/arjundivecha/Dropbox/AAA Backup/A Working/Curate-My-World Squirtle/logs/discovery_run_20261206_222230/`. The run is healthy and the heartbeat was fresh. Only the Google Events sweep remains. No code or files were changed.
+
+### Decisions Made
+Let the run finish untouched. Post the result and update the preview when it ends.
+
+### Constraints & Gotchas
+- The Google sweep is much slower than planned. It had made about 124 of 228 searches after roughly two hours, close to 1 minute per search against the 20 s planned. SerpApi responses take 15–30 s, and each empty answer is retried once after a pause.
+- This revises the earlier estimates. The remaining ~100 searches need roughly another 1.5 hours, so the full sweep takes about 3.5 hours, not the "at least 76 min" and "another hour" noted before. That is acceptable for an overnight weekly job, but it delays tonight's merged result.
+- The merged output is written only when the sweep ends. Each source's raw results are already saved, so an interruption loses nothing from the finished sources.
+
+### What To Build Next
+- When the sweep finishes, report per-source numbers after Bay Area filtering and merging, and load the merged output into the preview.
+- Consider a shorter inter-search pause or a cap on retries if the weekly job needs to be faster. Not decided.
+
+### Context for Next Session
+- Heartbeat is `progress.json` in the run dir, with per-source lines in `run.log`.
+- SerpApi usage counter: `/Users/arjundivecha/Dropbox/AAA Backup/A Working/Curate-My-World Squirtle/data/discovery-serpapi-usage.json`.
+- Stdout log: `/Users/arjundivecha/Dropbox/AAA Backup/A Working/Curate-My-World Squirtle/logs/discovery_full_run_stdout.log`.
+
+---
+SESSION END: 2026-12-07 00:51 PST | Agent: Claude Code (auto, idle, session 852a36b8)
+---
