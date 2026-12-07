@@ -180,3 +180,43 @@ Ran a six-provider search bake-off for the week Dec 7–13, previewed the result
 ---
 SESSION END: 2026-12-06 22:53 PST | Agent: Claude Code (auto, idle, session 852a36b8)
 ---
+
+---
+SESSION START: 2026-12-06 23:39 PST | Agent: Claude Code (auto, idle, session 852a36b8)
+---
+
+### Session Summary
+Status check on the full discovery run `/Users/arjundivecha/Dropbox/AAA Backup/A Working/Curate-My-World Squirtle/logs/discovery_run_20261206_222230/` (read `progress.json` and `run.log`). Eight of nine sources had finished with no errors logged. Only the Google Events sweep was still running. No code or files were changed.
+
+Raw candidate counts, before the Bay Area filter and duplicate merge:
+- Exa: 18,142 events in 32 min.
+- Parallel: 11,912 in 21 min.
+- DoTheBay: 1,699.
+- Ticketmaster: 1,126.
+- Foopee: 274.
+- 19hz: 237.
+- Stanford: 225.
+- Berkeley: 81.
+
+Google Events had used 64 searches this month, including the earlier tests, of the 228 planned for the sweep.
+
+### Architecture / Design
+Filtering, categorising and merging start automatically once the Google sweep finishes.
+
+### Constraints & Gotchas
+- The Exa and Parallel counts are inflated because the same event appears on many listing pages. Expect them to shrink a lot after the Bay Area filter and merge, so don't quote them as final.
+- The Google sweep runs 20 s between searches and retries once on an empty answer. Expect roughly another hour from this check. The retry path was still untested live at that point.
+
+### What To Build Next
+Once the run finishes:
+1. Report per-source numbers after filtering and merging.
+2. Load the merged output into the preview.
+
+### Context for Next Session
+- Run dir: `/Users/arjundivecha/Dropbox/AAA Backup/A Working/Curate-My-World Squirtle/logs/discovery_run_20261206_222230/`. `progress.json` is the heartbeat and `run.log` has per-source lines.
+- Stdout log: `/Users/arjundivecha/Dropbox/AAA Backup/A Working/Curate-My-World Squirtle/logs/discovery_full_run_stdout.log`.
+- Check the final line of `run.log` and `progress.json` to see whether the post-sweep filter, categorise and merge steps completed.
+
+---
+SESSION END: 2026-12-06 23:39 PST | Agent: Claude Code (auto, idle, session 852a36b8)
+---
