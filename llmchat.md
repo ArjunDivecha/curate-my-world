@@ -132,3 +132,51 @@ Production venue scrape had failed daily since Nov 22, leaving venue events 11 d
 ---
 SESSION END: 2026-12-03 15:28 PST | Agent: Claude Code (auto, idle, session b49abcbf)
 ---
+
+---
+SESSION START: 2026-12-06 22:53 PST | Agent: Claude Code (auto, idle, session 852a36b8)
+---
+
+### Session Summary
+Ran a six-provider search bake-off for the week Dec 7–13, previewed the results in the real frontend, and began building a new discovery pipeline. Search-led discovery works: about 2,580 distinct Bay Area events found, against 350 on the live site for the same week. The full 30-day pipeline run was still going when this slice ended.
+
+### Decisions Made
+- Production source set: Ticketmaster as base; free feeds (DoTheBay, 19hz, Foopee, Stanford, UC Berkeley); Exa and Parallel searches; a weekly SerpApi Google Events sweep. Perplexity, Tavily and Firecrawl are left out.
+- Arjun bought SerpApi credits ($25 per 1,000 searches) and chose SerpApi over Serper and SearchApi. Serper has no Google Events endpoint, and its keys are out of credits or rejected. SearchApi has a $40/month minimum and returns the same Google data (939 of SerpApi's 1,106 events overlap).
+- Build uses three Sonnet workers. Nothing is deployed, and production, `events.js` and the venue registry are untouched.
+
+### Architecture / Design
+- New backend code in `/Users/arjundivecha/Dropbox/AAA Backup/A Working/Curate-My-World Squirtle/curate-events-api/discovery/` (lib, sources, extract, normalize, `run.js`, README). It has a hard cap of 950 SerpApi searches a month and a latest-file guard: the output file is replaced only by a full-source run.
+- Bake-off results: Exa found 1,144 events, Parallel 878, Perplexity 645, Tavily 522, Google Events 470, Firecrawl 410. Stacked best-first the share is Exa 44%, +Parallel 65%, +Google 77%, +Perplexity 88%, +Tavily 95%, +Firecrawl 100%.
+- All six together found only 59% of DoTheBay's 494 events for the week.
+- Category recount: only 52% of events were originally filed under the right category. Corrected tables are in `by_true_category.xlsx` in the run dir below.
+- Dry run of Ticketmaster plus the five free feeds gave 2,140 events, 96.4% with a start time. Kids (12) and tech (13) are weak.
+- Costs: Exa $0.017 per search; Parallel $0.011–0.015; page reading about 0.1¢ per page.
+
+### Constraints & Gotchas
+- The first bake-off run crashed because two threads wrote the same temp progress file, and the wrapper still reported exit 0. Fixed with pid-suffixed temp files.
+- SerpApi: paging and date filters do nothing, and variety of city and query is what yields new events. It sometimes returns "no results" when results exist (lectures: 17 on SerpApi, 108 on SearchApi); empty answers are free. The Google sweep retries an empty answer once, and that retry path is untested live. Rate limit is 200 searches an hour. 917 searches were left.
+- Ticketmaster: 230 of 1,126 events were outside the Bay Area, and 551 were holiday time-slot listings.
+- The `apeconcerts.com/calendar` page probably still fails extraction (model output truncated). The token limit was raised to 16000, but the page was not re-run.
+- Preview data caveats: 341 of 1,924 added events have no time, links often go to listing pages, and duplicate matching was by title only.
+- The workers shared one scratchpad, and one overwrote another's scripts.
+- Saved a feedback memory, `no-teaser-updates.md`: state a finding in the same message that mentions it.
+
+### What To Build Next
+- Check the full run, load it into the preview, and report per-source numbers.
+- Measure overlap of the free feeds with Exa plus Parallel over a month before fixing the search budget.
+- Test batch pricing and a cheaper extraction model, the deeper Parallel and Exa modes, and a follow-up fetch for event pages missing a time.
+
+### Open Questions
+- When and how to move this into production.
+- Whether the weekly Google query grid weights kids, art and music and drops film and lectures (proposed, not built).
+
+### Context for Next Session
+- Full run folder: `/Users/arjundivecha/Dropbox/AAA Backup/A Working/Curate-My-World Squirtle/logs/discovery_run_20261206_222230/` (`progress.json` is the heartbeat). Stdout is in `/Users/arjundivecha/Dropbox/AAA Backup/A Working/Curate-My-World Squirtle/logs/discovery_full_run_stdout.log`. Expect at least 76 min, about $15 and about 230 SerpApi searches.
+- Bake-off run dir: `/Users/arjundivecha/Dropbox/AAA Backup/A Working/Curate-My-World Squirtle/logs/search_bakeoff_20261206_205412/`; the script is `/Users/arjundivecha/Dropbox/AAA Backup/A Working/Curate-My-World Squirtle/scripts/search_discovery_bakeoff.py` (committed).
+- Preview servers at 127.0.0.1:8776 (frontend) and 8775 (stand-in API) run until stopped; files are in the `preview/` subfolder of the bake-off run dir.
+- Tests: 39 pass (14 core, 18 search, 7 feeds).
+
+---
+SESSION END: 2026-12-06 22:53 PST | Agent: Claude Code (auto, idle, session 852a36b8)
+---
