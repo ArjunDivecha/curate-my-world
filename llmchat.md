@@ -339,3 +339,51 @@ The preview at http://127.0.0.1:8776/ still holds the 22,632-event load. The ear
 ---
 SESSION END: 2026-12-07 08:17 PST | Agent: Claude Code (auto, idle, session 852a36b8)
 ---
+
+---
+SESSION START: 2026-12-07 16:34 PST | Agent: Claude Code (auto, idle, session 852a36b8)
+---
+
+### Session Summary
+Arjun answered the open question: the goal is "all the good things", and they approved building the redesign, starting with a two-week test (Dec 7–20) to cover holiday events. Parallel workers built a source registry, a registry page reader, a trust gate and an event store; all 57 discovery tests pass. The two-week run `discovery_run_20261207_153926` took 24 min and was loaded into the preview at http://127.0.0.1:8776/. Nothing was pushed or deployed. No SerpApi searches were spent, because the weekly Google Events limit hadn't elapsed and the last sweep was reused.
+
+### Decisions Made
+- **Trust list.** `data/discovery-source-registry.json` holds 75 domains: 55 trusted and 20 blocked. The levels are Claude's judgment, not measured. Established local listings, venues, institutions, tourism boards, local press and organiser-run ticketing were trusted. Resellers, showtime scrapers and sites with no editorial basis were blocked. Unclassifiable automated sites default to "needs a second source".
+- **Date-range fix.** A show listed only as a date range (the Presidio panto, "Now – December 27") becomes one event with "Runs through YYYY-MM-DD." in the description. It is no longer expanded into one event per day. `PROMPT_VERSION` ('v2-run-through') is now part of the page-cache key.
+- **Trust gate.** An event is shown if it comes from a trusted domain or a structured source, or if two sources confirm it. Uncorroborated, routine, blocked-only and multiplex events are held back, not deleted.
+- **Dedupe.** A subset-title merge rule was added. A replay of last night's data merged 280 more pairs, and 30 sampled pairs had no wrong merge.
+
+### Architecture / Design
+- **Registry adapter.** Fetches trusted pages through Exa `/contents` with `maxAgeHours` 24 (constant `MAX_AGE_HOURS` in `registry.js`), 10 URLs per call, concurrency 4. It falls back to a direct fetch plus `node-html-parser` when Exa returns under 200 characters. Cost is about $0.001 per page. Exa reads sites that refuse direct fetches, such as dancersgroup.org, which returns 403.
+- **Search cadence.** Exa and Parallel run weekly as source finders. Google Events results are reused between sweeps. `searchSweepDue` is in `searchCommon.js`, and state is in `search_state.json`.
+- **Event store.** `data/discovery-event-store.json` keeps first-seen and last-seen dates.
+
+### Results
+Two-week run (Dec 7–20):
+- 4,239 events shown out of about 9,200 found.
+- Held back: 3,863 uncorroborated, 694 routine, 261 blocked-only, 166 multiplex.
+- Shown by source: 2,102 structured (Ticketmaster, DoTheBay, Google Events), 1,716 trusted-site, 421 corroborated.
+- Registry reader: 186 pages from 41 sites, $0.18, 0 failed pages. It contributed to 1,124 shown events, 331 found by nothing else.
+- Search: Exa and Parallel found about 15,800 candidates, but only 879 shown events depend on them alone.
+- 88% of events have a start time, up from 78%.
+- Week 1 has 2,780 events and week 2 has 1,459.
+
+### Constraints & Gotchas
+- **Multiple showtimes.** When a page lists several showtimes, the extractor sometimes returns a later one. Phoebe Bridgers came back at 20:00 though 6pm, 8pm and 10pm are listed. The schema has one time per event shared across all its dates, so this is only partly fixed. A real fix needs per-date times.
+- **Accuracy unaudited.** A read of 25 events looked plausible, but none was checked against its source page.
+- **Preview total.** The preview still merges the live site's 30-day data, mostly about 9,000 movie showtimes, so the app total reads 13,558. The preview server returns the new data, but the app wasn't re-opened in a browser.
+- **Trust pages.** The registry's 186 pages were auto-picked from last night's most productive pages. They include some single-event pages and December articles that will go stale. Prune them by hand before go-live.
+
+### What To Build Next
+- Review `registry_candidates.json`, which lists 214 unlisted sites with ten or more events, for promotion to trusted.
+- Add per-date showtimes to the schema.
+- Audit accuracy against the source pages.
+- Extend coverage past Dec 20, into Christmas week.
+- Prune the registry's page list by hand.
+
+### Context for Next Session
+Production and Railway staging are untouched. Go-live still needs Arjun's go-ahead. Run directory: `/Users/arjundivecha/Dropbox/AAA Backup/A Working/Curate-My-World Squirtle/logs/discovery_run_20261207_153926/`. It holds `report.md`, `events.json`, `held_back.json`, `registry_candidates.json` and `preview/all_categories_preview.json`. The stdout log is `/Users/arjundivecha/Dropbox/AAA Backup/A Working/Curate-My-World Squirtle/logs/discovery_two_week_stdout.log`. The trust-gate replay is in `discovery_run_20261206_222230`, whose registry tools are `registry/domain_metrics.py` and `registry/build_registry.py`.
+
+---
+SESSION END: 2026-12-07 16:34 PST | Agent: Claude Code (auto, idle, session 852a36b8)
+---
