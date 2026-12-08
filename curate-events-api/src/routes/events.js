@@ -31,6 +31,7 @@ import { universityTalksClient } from '../clients/UniversityTalksClient.js';
 import { techCalendarClient } from '../clients/TechCalendarClient.js';
 import { mergeLocalTechEvents } from '../utils/techLocation.js';
 import { sceneFClient } from '../clients/SceneFClient.js';
+import { discoveryClient } from '../clients/DiscoveryClient.js';
 import { LocationFilter } from '../utils/locationFilter.js';
 import { DateFilter } from '../utils/dateFilter.js';
 import { filterValidEvents } from '../utils/eventValidator.js';
@@ -331,7 +332,11 @@ export async function triggerBackgroundAllCategoriesRefresh(requestKey, opts) {
           return !c || normalizeCategory(c) === category;
         })
         .map(ev => (ev.category ? ev : { ...ev, category }));
-      const events = category === 'tech' ? localTechForSearch(catFiltered, location) : catFiltered;
+      const siteEvents = category === 'tech' ? localTechForSearch(catFiltered, location) : catFiltered;
+      // Discovery pipeline events (snapshot file, no network) not already in this bucket.
+      const events = includeVenueScraper
+        ? discoveryClient.addTo(category, siteEvents, { blacklist: filterBlacklistedEvents })
+        : siteEvents;
       return { category, events, count: events.length };
     });
 

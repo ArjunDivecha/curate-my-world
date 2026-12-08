@@ -75,3 +75,4 @@ __pycache__/
 data/discovery-cache/
 data/discovery-events-cache.json
 data/discovery-serpapi-usage.json
+data/discovery-event-store.json

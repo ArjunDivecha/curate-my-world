@@ -6,8 +6,8 @@ repo_name: Curate-My-World Squirtle
 github_repo: ArjunDivecha/curate-my-world
 session_id: 852a36b8-ece2-42a5-92e9-48ef5dc6b703
 source_file: 852a36b8-ece2-42a5-92e9-48ef5dc6b703.jsonl
-exported_at: 2026-12-07T05:26:51.399949+00:00
-export_base_commit_sha: f4cd4f07808c9692c71a3beeb8d695f9aca1c46b
+exported_at: 2026-12-08T07:14:46.838978+00:00
+export_base_commit_sha: 7a62735e660c61b126868e407fd32e18b601eccd
 redacted: true
 ---
 
@@ -158,3 +158,212 @@ Whether Google is the best source I can't tell you yet, because it's the one I c
 
 
 **Assistant:** Scoring is done for all six providers; running the last comparison (against DoTheBay and the site's own events) and the cost figures before I report.
+
+
+**Assistant:** The bake-off found about 2,580 distinct Bay Area events for the week of December 7–13, against 350 on the live site for the same week. Search-led discovery works. Google is not the best single source, but it is the most complementary one.
+
+## Results
+
+| Provider | Distinct events found | Found by no other provider |
+|---|---|---|
+| Exa | 1,144 | 925 |
+| Parallel | 878 | 496 |
+| Perplexity | 645 | 381 |
+| Tavily | 522 | 307 |
+| Google Events (SerpApi) | 470 | 419 |
+| Firecrawl | 410 | 187 |
+
+The first column removes duplicates across categories. The second was counted within categories, so the two columns are not strictly comparable. Each provider got 24 searches, except Google Events, which got 72 city-level searches for reasons below.
+
+- **Exa is the clear winner.** It found the most even
+
+
+**User:** One thing I've already found in the sample that changes how to read the numbers: - you nshould have known thsi - dont waste m=y tume
+
+
+**Assistant:** Fair. I should have filed events by their own content from the start, and I shouldn't have sent a teaser without the finding. I've fixed it: every event is now classified from its own title and venue, and the category numbers below are the corrected ones.
+
+The flaw was bigger than I told you. Only 52% of events had been filed under the right category, not the three-quarters I estimated from the sample. The totals and the provider ranking are unchanged.
+
+| Category | Found by search, one week | On the site now, same week |
+|---|---|---|
+| Music | 464 | 145 |
+| Kids | 275 | 9 |
+| Food | 264 | 11 |
+| Tech | 246 | 34 |
+| Art | 225 | 27 |
+| Lectures | 186 | 32 |
+| Film | 162 | 13 |
+| LGBTQ | 146 | 24 |
+| Dance | 128 | 17 |
+| Comedy | 115 | 32 |
+| Theatre | 89 | 11 |
+| South Asian | 18 | 0 |
+| O
+
+
+**User:** first use tthe results you got to pouplate the app so that i can see how different it is - can you do that
+
+
+**Assistant:** Yes, it's running now: open **http://127.0.0.1:8776/** on this Mac. It is your real frontend, fed by the live site's data plus every search-found event the site doesn't already have. Production is untouched; the preview's stand-in backend is local and read-only.
+
+I checked it in a browser. It loads 12,863 events, and the Kids tab shows the new events with an "exa" badge beside the existing "Venue Scraper" ones.
+
+The preview adds 1,924 events the site lacks, all in the week of December 7–13:
+
+| Category | Live site (30 days) | Preview |
+|---|---|---|
+| Kids | 19 | 491 |
+| Food | 17 | 419 |
+| Theatre | 30 | 282 |
+| Art | 70 | 385 |
+| Tech | 35 | 301 |
+| Lectures | 43 | 233 |
+| Dance | 38 | 193 |
+| LGBTQ | 41 | 186 |
+| Music | 400 | 825 |
+| Comedy | 90 | 184 |
+
+To compare, keep the live site
+
+
+**User:** ok this looks really good - so for the production version do you recommend using all the sources, or just exa ang google?
+
+
+**Assistant:** Neither: I'd run Exa, Parallel and Google, and I'd add the free feeds before any fourth search provider. Exa and Google alone would have found 58% of what the test found.
+
+Each provider added this much when stacked best-first:
+
+| Added in order | New events | Running share |
+|---|---|---|
+| Exa | 1,144 | 44% |
+| Parallel | 522 | 65% |
+| Google Events | 326 | 77% |
+| Perplexity | 267 | 88% |
+| Tavily | 200 | 95% |
+| Firecrawl | 119 | 100% |
+
+Parallel is the one to add to your pair. It contributes more new events than Google does, it was the best provider for food and LGBTQ events, and the research put its price below Exa's.
+
+I'd leave Perplexity, Tavily and Firecrawl out. Each adds less than the one before, and every extra provider is another key, bill and failure point.
+
+The reason to stop
+
+
+**User:** how much will the exa and parallel calls cost
+
+
+**Assistant:** About 1.7 cents per Exa search and 1.1 to 1.5 cents per Parallel search, so the search calls are cheap at any refresh rate I'd consider. The larger cost is the model that reads the returned pages.
+
+- **Exa:** $0.017 per search, taken from the cost Exa reported on each of the 24 test calls. That is for 20 results with page text.
+- **Parallel:** $0.011 or $0.015 per search of 20 results, depending on the search mode, from their published pricing. I didn't check which mode my test calls used.
+
+What it adds up to depends on a refresh schedule we haven't designed yet. Two reference points:
+
+| Schedule | Searches per provider | Exa per month | Parallel per month |
+|---|---|---|---|
+| Twice a week, 48 searches a run | about 415 a month | about $7 | $5 to $6 |
+| Daily, 96 searches a run | about 2,
+
+
+**User:** since it runs overnight, speed is not important
+
+
+**Assistant:** Agreed, and it works in your favour: nothing I recommended was chosen for speed, so the provider picks stand. Being able to run slowly lowers cost and risk in four ways.
+
+- **Cheaper page reading.** The biggest cost is the model reading pages, and overnight work can go through batch processing, which providers price well below live calls. I'd confirm the current discount before budgeting on it. It also makes a cheaper model practical, such as the DeepSeek one your scraper already uses, with a slower retry on failures.
+- **One search at a time.** Running searches in sequence keeps well inside every provider's rate limit. The 200-an-hour SerpApi cap that I hit in testing stops mattering when the weekly sweep can take two hours.
+- **Deeper search modes.** Parallel prices its modes at $1 and $
+
+
+**User:** lets say i chose NOT use serpapi but use serperapi
+
+
+**Assistant:** Then you'd lose the thing that made Google worth having. Serper has no Google Events endpoint, so it can't replace SerpApi for this; it would be a seventh ordinary web search.
+
+Serper's endpoints are web search, images, news, maps, places, videos, shopping, scholar, patents, autocomplete, reviews and reverse image search. I couldn't test it directly because your Serper keys are out of credits or rejected, so this comes from two third-party write-ups dated October and November 2026 and an August 2026 record of its playground. None lists an events endpoint.
+
+That matters because of what each service actually returned in the test:
+
+- **SerpApi's Google Events** returns Google's structured events listing: title, date, time, venue and address, up to 30 per search, with no model needed to read t
+
+
+**User:** ok searchapi key is in the env
+
+
+**Assistant:** You're right, and that was my error. The "$4 per 1,000" I quoted is the unit rate on a plan with a $40 monthly minimum, which I passed on from the research without checking how it's sold. At your volume SearchApi costs more than SerpApi ($40 a month against $25), so it is not a cheaper alternative. I should not have suggested it as one.
+
+The comparison I'd already started is running on the key's free allowance, about 77 searches, so it costs nothing. I'm letting it finish only because it answers one thing that could matter: whether SearchApi's paging and date filters work where SerpApi's didn't. If they don't, there is no case for it at all and SerpApi at $25 stays the recommendation.
+
+
+**User:** ok lets build it with the serpapi - use cheaper subagents for the execution
+
+
+**Assistant:** The build is under way: three Sonnet workers are writing the new pipeline in parallel, and I'll integrate, run it end to end and verify it when they report.
+
+**What's being built.** A new discovery job in `curate-events-api/discovery/`, separate from the live backend. Nothing in production, `events.js` or the venue registry is touched, and nothing will be deployed without your say-so.
+
+- **Worker one** is writing the free feeds: DoTheBay, 19hz, Foopee, and the Stanford and Berkeley calendars.
+- **Worker two** is writing the Exa and Parallel searches, the page reader, and the weekly Google Events sweep on SerpApi, with a hard cap of 950 searches a month.
+- **Worker three** is writing a Ticketmaster fetch that returns everything Ticketmaster has, plus the Bay Area filter, categorising, dupli
+
+
+**User:** Another Claude session sent a message:
+<teammate-message teammate_id="core-builder" color="yellow">
+{"type":"idle_notification","from":"core-builder","timestamp":"2026-12-07T06:07:34.641Z","idleReason":"available","result":"I built all six parts and the tests pass (14 of 14). Ticketmaster returned 1,126 events for the 30-day window, against 215 on the old site. I ran only Ticketmaster and the five free feeds; I did not run exa, parallel or google_events. The Ticketmaster-only dry run and the six-source dry run both exited 0. The six-source run found 2,140 final events and used 6 model batches.\n\n**Ticketmaster, 30 days (Dec 6 to Jan 4):** 1,126 events from 9 calls in about 8 seconds, after dropping 7 cancelled events and 1 duplicate. No slice needed halving, since the busiest 5-day slice
+
+
+**Assistant:** The core worker has finished and its tests pass (14 of 14). Two results so far, from Ticketmaster and the five free feeds only, before any paid search:
+
+- **Ticketmaster now returns 1,126 events for 30 days**, against the 215 the live site shows. 230 of those are outside the Bay Area (Sacramento, Reno, Tahoe) and are filtered out, and about 550 are time-slot listings for holiday pop-up bars, which collapse heavily when duplicates are merged.
+- **Those six free sources alone give 2,140 distinct events for the month**, with a known start time on 96%. DoTheBay is the largest contributor, with 1,125 events nothing else had.
+
+The free sources are weak exactly where I expected the paid searches to matter: they produced only 12 kids events and 13 tech events for the month.
+
+The search and feed wo
+
+
+**User:** Another Claude session sent a message:
+<teammate-message teammate_id="search-builder" color="green">
+{"type":"idle_notification","from":"search-builder","timestamp":"2026-12-07T06:09:02.113Z","result":"All three adapters and the extractor are built. All 18 tests pass, and live checks of Exa, Parallel and Google Events returned events. Spot-checks confirmed two of five events against live pages and could not re-verify the other three.\n\n## Live results\nWindow was 2026-12-06 to 2027-01-05, and no git commands were run.\n\n| Source | Searches | Pages (unique) | Events | With a known time | Cost |\n|---|---|---|---|---|---|\n| exa | 3 (6 across two runs) | 57 | 720 | 579 | about $0.017 per search ($0.051 per 3) |\n| parallel | 3 | 38 | 700 | 586 | usage: 3 searches plus 30 extra results (no
+
+
+**Assistant:** The search worker has also finished: all three search adapters and the page reader are built, its 18 tests pass, and small live checks of Exa, Parallel and Google Events returned events. SerpApi stands at 917 searches left.
+
+One test is failing right now, in the feeds file (a Stanford event's city comes back as "Palo Alto" where the test expects "Stanford"). The feeds worker hasn't reported yet and is likely mid-change, so I'm waiting for it before starting the full run.
+
+
+**User:** Another Claude session sent a message:
+<teammate-message teammate_id="search-builder" color="green">
+{"type":"idle_notification","from":"search-builder","timestamp":"2026-12-07T06:09:13.682Z","idleReason":"available","result":"`google_events.js` now retries a \"no results\" search once after the normal pause between calls. I did not run a live check, to save SerpApi searches, so the retry path is untested. The existing 18 tests still pass, but they do not cover the loop.\n\n- **Retry that returns results:** it is charged, so it counts as a normal search and is added to the monthly counter.\n- **Retry that is empty again:** it is free and not counted against the budget. It is recorded in `stats.noResults`.\n- **Stats:** every retry is counted in `stats.retries`. Retries that recovered event
+
+
+**Assistant:** Noted: the Google Events sweep now retries an empty answer once, with the retry path untested live. Still waiting on the feeds worker before the full run.
+
+
+**User:** Another Claude session sent a message:
+<teammate-message teammate_id="feeds-builder" color="blue">
+{"type":"idle_notification","from":"feeds-builder","timestamp":"2026-12-07T06:22:19.591Z","idleReason":"available","result":"All five adapters are written and live-tested, and `node --test tests/discovery-feeds.test.mjs` passes: `ℹ tests 7 / ℹ pass 7 / ℹ fail 0`.\n\nEach source ran once against the real 30-day window, 2026-12-06 to 2027-01-05. I spot-checked 19hz and foopee against their human pages. For DoTheBay, Stanford and UC Berkeley I only checked the events against the API data itself, not the websites.\n\n| Source | Events | Time known | City filled | Requests |\n|---|---|---|---|---|\n| dothebay | 1715 | 1715 | 1680 | 102 (72 s) |\n| nineteenhz | 237 | 237 | 237 | 1 |\n| foopee | 274
+
+
+**Assistant:** All three workers are done and the 39 new tests pass. The full 30-day run across all nine sources is now going in the background.
+
+It will take a while, mostly because of the Google Events sweep: 228 searches spaced 20 seconds apart to stay under SerpApi's hourly limit, so at least 76 minutes. The other sources finish much sooner.
+
+What the feeds worker reported, for the 30-day window:
+
+- **DoTheBay:** 1,715 events, every one with a start time.
+- **Foopee:** 274 punk and indie shows.
+- **19hz:** 237 electronic events.
+- **Stanford:** 230, of which 70 have no stated time (mostly exhibitions).
+- **Berkeley:** 81, after dropping internal seminars.
+
+When the run finishes I'll check the result, load it into the preview at http://127.0.0.1:8776/ and give you the numbers per source.
+
+Run folder:
+
+
+**User:** check
+
+
+_Transcript truncated for commit-sized artifact._
