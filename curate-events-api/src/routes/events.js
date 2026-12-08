@@ -192,7 +192,14 @@ function getTechCalendarEvents(location, dateRange) {
 }
 
 function withCalendarEvents(payload, showtimes, talks, newTech, location) {
-  const tech = localTechForSearch([...(payload.eventsByCategory.tech || []), ...newTech], location);
+  // Discovery events (ids "disc_…") are already Bay Area-gated by the discovery pipeline; the
+  // local-tech verifier below is built for the tech calendars and would drop all of them.
+  const isDiscovery = (ev) => String(ev.id || '').startsWith('disc_');
+  const cachedTech = payload.eventsByCategory.tech || [];
+  const tech = [
+    ...localTechForSearch([...cachedTech.filter(ev => !isDiscovery(ev)), ...newTech], location),
+    ...cachedTech.filter(isDiscovery)
+  ];
   const oldTechCount = (payload.eventsByCategory.tech || []).length;
   const movies = [...payload.eventsByCategory.movies, ...showtimes];
   const lectures = mergeTalks(payload.eventsByCategory.lectures, talks);
