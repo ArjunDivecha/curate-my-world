@@ -14,7 +14,7 @@ never hit Ticketmaster live. Deployed on Vercel (frontend) + Railway (backend + 
 ## Architecture map (load-bearing files, absolute paths)
 Repo root: `/Users/arjundivecha/Dropbox/AAA Backup/A Working/Curate-My-World Squirtle/`
 - `curate-events-api/server.js` — Express app entry / bootstrap.
-- `curate-events-api/src/routes/events.js` — **main API + all-categories cache orchestration** (897 lines; read first).
+- `curate-events-api/src/routes/events.js` — **main API + all-categories cache orchestration** (982 lines as of 2026-12-08; read first).
 - `curate-events-api/src/clients/TicketmasterClient.js` — TM fetch + PT timezone conversion.
 - `curate-events-api/src/clients/VenueScraperClient.js` — serves scraped events from cache.
 - `curate-events-api/src/utils/categoryMapping.js` — **single source of truth** for category normalization.
@@ -62,7 +62,7 @@ exists in `package.json` but was not run this session.
 - **Two backends exist:** `curate-events-api/` is the live one. `backend/` (gitignored) is an abandoned parallel TypeScript implementation — ignore it. Root Python files (`user_input_processor.py`, etc.) are orphaned legacy.
 
 ## Current state
-- **Active** (141 commits in 2026, latest early July). Production-deployed and in use.
+- **Active** (247 commits in 2026 as of 2026-12-08, latest 2026-12-07). Production-deployed and in use.
 - **Known-broken / gap:** zero automated tests despite a long history of correctness bugs; DB cache write/read failures are logged only, never alerted (`venueCacheDb.js`, `events.js`) — a Postgres outage degrades silently to an empty response.
 - **Owner action pending:** API keys (Ticketmaster, Anthropic, OpenRouter) were committed to git history in the past (`.env` added in commit `0d68f6b`) — rotate them. See FABLE.md / ARJUN.md.
 - Deep architecture/domain docs live in `openwiki/`; treat as a reference but verify against source before changing behavior.

@@ -1,9 +1,9 @@
 # Project Instructions for Curate My World
 
-## CORE RULES - ALWAYS FOLLOW THESE
+## Core rules
 
 ### Project Context
-- **ALWAYS CHECK THE README FIRST** before starting any work
+- Read README.md before starting work
 - Understand the three-layer event pipeline before making changes
 - Category changes go in `categoryMapping.js` ONLY (single source of truth)
 
@@ -63,7 +63,6 @@ npm run port:cleanup           # Free ports 8765/8766
 ### File Management
 - **DO NOT DELETE FILES OR MOVE FILES WITHOUT EXPLICIT PERMISSION**
 - **DO NOT DO ANYTHING I DIDN'T ASK YOU TO DO**
-- Always use Read tool before Edit/Write operations
 - Prefer editing existing files over creating new ones
 
 ### Code Quality
